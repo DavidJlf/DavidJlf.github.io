@@ -40,12 +40,6 @@ document.querySelectorAll("[data-i18n]").forEach((element) => {
 });
 document.querySelector(`#lang-${language}`).setAttribute("aria-current", "page");
 
-const formatDate = (value) => new Intl.DateTimeFormat(language === "en" ? "en-US" : "zh-CN", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-}).format(new Date(`${value}T12:00:00`));
-
 const createText = (tag, className, value) => {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -60,13 +54,13 @@ const openImage = (image) => {
   imageDialog.showModal();
 };
 
-const renderPost = (post) => {
+const renderPost = (post, index) => {
   const article = document.createElement("article");
   article.className = "post";
 
   const meta = document.createElement("div");
   meta.className = "post-meta";
-  meta.append(createText("time", "", formatDate(post.date)));
+  meta.append(createText("span", "post-number", String(index + 1)));
 
   if (post.tags?.length) {
     const tags = document.createElement("div");
@@ -115,7 +109,7 @@ fetch("posts.json", { cache: "no-store" })
     const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
     postCount.textContent = sorted.length ? copy[language].count(sorted.length) : "";
     emptyState.hidden = sorted.length > 0;
-    sorted.forEach((post) => postsContainer.append(renderPost(post)));
+    sorted.forEach((post, index) => postsContainer.append(renderPost(post, index)));
   })
   .catch(() => {
     emptyState.hidden = false;

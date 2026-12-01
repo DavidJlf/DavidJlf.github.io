@@ -143,6 +143,19 @@ h3 { font-size: 25px; }
   font-size: 14px;
 }
 
+.post-number {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--white);
+  background: var(--ink);
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
 .post-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .post-tag {
