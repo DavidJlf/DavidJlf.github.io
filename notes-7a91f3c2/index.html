@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <title>Dav1 Private Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="notes.css?v=20261201-1" />
+  <script defer src="notes.js?v=20261201-1"></script>
+</head>
+<body>
+  <header class="notes-header">
+    <div class="shell header-inner">
+      <div>
+        <p class="eyebrow">UNLISTED SPACE</p>
+        <h1>Dav1 Private Notes</h1>
+      </div>
+      <p class="privacy-note">仅通过专用网址访问</p>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">想法与片段</p>
+      <h2 id="intro-title">把还没有定型的东西先留下来。</h2>
+      <p>这里用于记录研究想法、临时判断、阅读笔记和图片片段。内容不会出现在公开主页、导航或站点地图中。</p>
+    </section>
+
+    <section aria-labelledby="posts-title">
+      <div class="section-heading">
+        <h2 id="posts-title">Posts</h2>
+        <p id="post-count" aria-live="polite"></p>
+      </div>
+      <div id="posts" class="posts" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-kicker">还没有记录</p>
+        <h3>第一条想法会出现在这里。</h3>
+        <p>把文字或图片发给我，并说“放到私人 post”，我就会按时间整理并上传。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <p>Dav1 Private Notes</p>
+    <p>Unlisted · No public navigation</p>
+  </footer>
+
+  <dialog id="image-dialog" aria-label="图片预览">
+    <button id="close-dialog" type="button" aria-label="关闭图片预览">关闭</button>
+    <img id="dialog-image" alt="" />
+    <p id="dialog-caption"></p>
+  </dialog>
+</body>
+</html>
