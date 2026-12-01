@@ -11,8 +11,8 @@
     <path d="M330 390 C420 390 420 315 505 315" fill="none" stroke="#3b6f8f" stroke-width="4" marker-end="url(#a)"/>
     <rect x="520" y="190" width="250" height="190" rx="30" fill="url(#g)" stroke="#7ca7ba" stroke-width="2"/>
     <text x="645" y="245" font-size="25" font-weight="700" fill="#071827">MERGE / COMPOSE</text>
-    <text x="645" y="285" font-size="17" fill="#5f7280">weighted · orthogonal</text><text x="645" y="315" font-size="17" fill="#5f7280">conflict-aware</text>
-    <text x="645" y="355" font-size="16" font-weight="700" fill="#a64d3f">adapter conflict?</text>
+    <text x="645" y="285" font-size="17" fill="#5f7280">target weight α: 0 → 1</text><text x="645" y="315" font-size="17" fill="#5f7280">where can features land?</text>
+    <text x="645" y="355" font-size="16" font-weight="700" fill="#a64d3f">carrier forms or conflict?</text>
     <path d="M780 285 H875" fill="none" stroke="#3b6f8f" stroke-width="4" marker-end="url(#a)"/>
     <rect x="890" y="190" width="240" height="190" rx="30" fill="#0b2b3d"/>
     <text x="1010" y="245" font-size="24" font-weight="700" fill="#fff">OUTPUT</text>
