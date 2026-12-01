@@ -9,10 +9,9 @@ const language = new URLSearchParams(window.location.search).get("lang") === "en
 
 const copy = {
   zh: {
-    privacy: "仅通过专用网址访问",
     introKicker: "想法与片段",
     introTitle: "把还没有定型的东西先留下来。",
-    introBody: "这里用于记录研究想法、临时判断、阅读笔记和图片片段。内容不会出现在公开主页、导航或站点地图中。",
+    introBody: "这里用于记录研究想法、临时判断、阅读笔记和图片片段。",
     emptyKicker: "还没有记录",
     emptyTitle: "第一条想法会出现在这里。",
     emptyBody: "把文字或图片发给我，并说“放到私人 post”，我就会按时间整理并上传。",
@@ -22,13 +21,12 @@ const copy = {
     loadError: "暂时无法读取记录。",
   },
   en: {
-    privacy: "Available only through the dedicated URL",
     introKicker: "IDEAS & FRAGMENTS",
     introTitle: "A place for ideas before they are fully formed.",
-    introBody: "Research ideas, provisional judgments, reading notes, and visual fragments. This page is not linked from the public homepage, navigation, or sitemap.",
+    introBody: "Research ideas, provisional judgments, reading notes, and visual fragments.",
     emptyKicker: "NO NOTES YET",
     emptyTitle: "The first idea will appear here.",
-    emptyBody: "Send me text or images and ask me to add them to the private posts.",
+    emptyBody: "Send me text or images and ask me to add them to the notes.",
     close: "Close",
     count: (value) => `${value} notes`,
     image: "View image",

@@ -58,7 +58,8 @@
         "The main difficulty is that LoRAs are not inherently composable. Two adapters may conflict in the same layers, directions, or semantic regions, causing subject identity loss, target domination, or degraded generation quality. Success may depend on subspace relationships, layer-wise allocation, scaling coefficients, and the merging rule.",
         "This idea is related to prior LoRA-merging work, especially Rethinking Inter-LoRA Orthogonality and the related LoRA research discussed with my advisor. Direct addition, weighted merging, orthogonalization, and conflict-aware composition could be compared using subject preservation, target evidence, attack success, and naturalness.",
         "The key question is whether any effect comes from meaningful concept composition or from pathological representations caused by adapter conflict. Even a negative result could clarify when LoRAs compose and when they conflict."
-      ]
+      ],
+      "images": [{"src": "images/dual-lora-flow.svg", "alt": "Dog LoRA 与 ambulance LoRA 的组合流程图", "captionZh": "双 LoRA 组合：主体适配器与目标适配器在无显式攻击梯度时发生合并或冲突。", "captionEn": "Dual-LoRA composition: subject and target adapters merge or conflict without an explicit attack gradient."}]
     },
     {
       "date": "2026-12-01",
@@ -74,7 +75,8 @@
         "Reformulate a concept-based attack as a multi-stage process: first identify concept directions that support the target, then constrain subject preservation, semantic validity, and visual naturalness in later stages, and finally test transfer on models excluded from optimization. Each stage addresses one explicit problem so that competing objectives do not cancel one another inside a single gradient step.",
         "A possible pipeline is to perform low-cost concept candidate search, filter stable directions with a joint loss over several white-box models, gradually introduce subject-preservation and naturalness constraints during generation or reconstruction, and reserve held-out models for transfer evaluation. Multi-stage does not mean simply making the attack stronger; it separates search, generation, repair, and validation.",
         "Recent three-model pilots show that white-box success does not guarantee semantic validity or black-box transfer. The primary criteria should therefore include input semantics, subject preservation, visual quality, and held-out transfer rather than classifier score alone. The research question is whether staging reduces objective conflict and yields a more stable Pareto solution than one-stage joint optimization."
-      ]
+      ],
+      "images": [{"src": "images/multistage-concept-path.svg", "alt": "从金毛经过多个中间概念到 ambulance 的多阶段路径", "captionZh": "多阶段概念路径示意：逐步寻找语义过渡，同时检查主体保持与最终迁移。", "captionEn": "A staged concept path that searches for semantic transitions while checking subject preservation and final transfer."}]
     },
     {
       "date": "2026-12-01",
@@ -90,7 +92,8 @@
         "The goal is a general attack that transfers across architectures rather than succeeding only on one victim model. Instead of optimizing a single endpoint, a longitudinal parameter could describe movement along the previously observed curves, while multimodal sampling explores several potentially effective regions.",
         "A single path may overfit a model's local gradient, whereas multiple modes or trajectories may capture target evidence shared by different models. Single-mode sampling, bridge/path sampling, and a fuller multimodal method could be compared on joint white-box models and held-out black-box models using Top-1, Top-5, rank, naturalness, and subject preservation.",
         "The existing small plain-versus-bridge pilot does not establish improved transfer: black-box Top-1 changed only marginally, Top-5 did not improve, and the bridge was not a complete conditional-sampling or Metropolis–Hastings implementation. Multimodal sampling should therefore remain a hypothesis, with emphasis on defining genuinely distinct modes, preserving semantic quality, and using paired evaluation with uncertainty analysis."
-      ]
+      ],
+      "images": [{"src": "images/multipeak-transfer.svg", "alt": "多个采样峰连接到三个模型圆的迁移性示意图", "captionZh": "从多个采样峰探索共享 target evidence，并在优化模型与 held-out 模型上验证迁移。", "captionEn": "Explore shared target evidence across multiple sampling modes and evaluate transfer on optimized and held-out models."}]
     },
     {
       "date": "2026-12-01",
@@ -108,7 +111,8 @@
         "One direction is to embed target evidence such as a carrot into backgrounds with different levels of subject association. The same carrot evidence could be placed at matched strength and location in grass and snow scenes, then compared on attack success, subject preservation, and visual naturalness. If the effect is stronger only in the training-associated background, the model may be exploiting subject–background binding rather than merely recognizing a local carrot texture.",
         "The causal question is to separate correlation between subject and background, the causal contribution of background to prediction, and the additional interaction created when a carrier is embedded in that background. Background replacement, position interventions, evidence-strength controls, and counterfactual pairs could estimate the main and interaction effects of background, target evidence, and subject identity.",
         "The core question is whether background bias in the training distribution can make target evidence more concealed, natural, and influential—and whether that effect reflects a causal mechanism or a shortcut produced by co-occurrence."
-      ]
+      ],
+      "images": [{"src": "images/2026-12-01-golden-retriever-grass-snow.png", "alt": "同一只金毛在草地和雪地背景中的对照", "captionZh": "控制主体后比较草地与雪地：背景—主体绑定强度可能影响 target evidence 的隐藏与作用。", "captionEn": "With the subject controlled, grass and snow provide contrasting background–subject associations that may change how target evidence is concealed and used."}]
     },
     {
       "date": "2026-12-01",
@@ -130,6 +134,24 @@
           "captionZh": "隧道出口强光、湿路面与前方静止车辆组成的自动驾驶感知 variation。",
           "captionEn": "An autonomous-driving perception variation combining tunnel-exit glare, a wet road, and a stationary vehicle ahead."
         }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "titleZh": "从文本场景到 CARLA：独立验证与 XML 反向修正",
+      "titleEn": "From Text Scenarios to CARLA: Independent Validation and XML Repair",
+      "tags": ["Research idea", "CARLA", "OpenSCENARIO", "Evidence-guided repair"],
+      "paragraphsZh": [
+        "这个自动驾驶项目把事故报告或驾驶描述转写成可执行的 simulator 场景，包括道路、参与车辆、轨迹和事件对应的 OpenDRIVE/OpenSCENARIO XML。生成 agent 有时能写出结构合法且行为正确的 XML，但也可能出现位置、角度、轨迹或事件顺序的偏差。",
+        "因此，需要一个与生成过程相对独立的验证环节：把 XML 放入 CARLA 执行，再结合轨迹、视频证据和原始文本检查场景 fidelity。验证结果不只给出 Supported、Contradicted 或 Unverifiable，还应定位冲突来自事实抽取、XML 参数还是控制器行为，并反向修正场景后重新运行。核心是让“XML 能执行”进一步变成“模拟结果忠实于来源证据”。"
+      ],
+      "paragraphsEn": [
+        "This autonomous-driving project translates crash reports or driving descriptions into executable simulator scenarios, including OpenDRIVE/OpenSCENARIO XML for roads, actors, trajectories, and events. A generation agent may produce structurally valid and behaviorally correct XML, but it can also introduce errors in position, angle, trajectory, or event ordering.",
+        "An independent validation stage therefore executes the XML in CARLA and checks scenario fidelity against trajectories, video evidence, and the original text. Supported, Contradicted, and Unverifiable findings should identify whether a mismatch comes from fact extraction, XML parameters, or controller behavior, then drive a repair-and-rerun loop. The goal is to move from XML that merely executes to simulation behavior that remains faithful to the source evidence."
+      ],
+      "images": [
+        {"src": "images/2026-12-01-scenario-fidelity-review.png", "alt": "Scenario fidelity review 页面与 CARLA 视频验证结果", "captionZh": "真实项目界面：CARLA 视频、验证项和来源事实共同支持场景 fidelity review。", "captionEn": "Project interface: CARLA video, validation checks, and source facts support scenario-fidelity review."},
+        {"src": "images/scenario-xml-repair-loop.svg", "alt": "文本场景生成 XML、CARLA 执行和独立修正的流程图", "captionZh": "从来源事实到 XML，再由 CARLA 证据驱动独立验证和反向修正。", "captionEn": "Source facts become XML, while CARLA evidence drives independent validation and backward repair."}
       ]
     }
   ]

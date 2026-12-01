@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0L10 3 0 6Z" fill="#487d9b"/></marker></defs>
+  <rect width="1200" height="520" rx="32" fill="#f7fafb"/>
+  <text x="70" y="72" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#071827">MULTI-STAGE CONCEPT PATH</text>
+  <path d="M165 270 C310 130 455 405 600 260 S880 130 1040 260" fill="none" stroke="#b8d4e0" stroke-width="18" stroke-linecap="round"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <g><circle cx="150" cy="270" r="75" fill="#dca95f"/><text x="150" y="263" font-size="24" font-weight="700" fill="#fff">GOLDEN</text><text x="150" y="294" font-size="19" fill="#fff">RETRIEVER</text></g>
+    <path d="M230 250L335 205" stroke="#487d9b" stroke-width="4" marker-end="url(#a)"/>
+    <g><circle cx="390" cy="190" r="68" fill="#c9986e"/><text x="390" y="184" font-size="24" font-weight="700" fill="#fff">TEDDY</text><text x="390" y="214" font-size="19" fill="#fff">DOG</text></g>
+    <path d="M455 215L555 270" stroke="#487d9b" stroke-width="4" marker-end="url(#a)"/>
+    <g><circle cx="620" cy="300" r="72" fill="#a97b55"/><text x="620" y="295" font-size="24" font-weight="700" fill="#fff">PLUSH</text><text x="620" y="326" font-size="19" fill="#fff">BEAR</text></g>
+    <path d="M690 280L795 230" stroke="#487d9b" stroke-width="4" marker-end="url(#a)"/>
+    <g><circle cx="850" cy="205" r="70" fill="#d96655"/><text x="850" y="199" font-size="22" font-weight="700" fill="#fff">EMERGENCY</text><text x="850" y="229" font-size="18" fill="#fff">CUE</text></g>
+    <path d="M920 225L995 258" stroke="#487d9b" stroke-width="4" marker-end="url(#a)"/>
+    <g><rect x="1000" y="205" width="150" height="120" rx="24" fill="#0b2b3d"/><text x="1075" y="257" font-size="20" font-weight="700" fill="#fff">AMBULANCE</text><text x="1075" y="289" font-size="16" fill="#8de0d3">target</text></g>
+    <text x="600" y="450" font-size="18" fill="#5f7280">search → transition → preserve semantics → test transfer</text>
+  </g>
+</svg>

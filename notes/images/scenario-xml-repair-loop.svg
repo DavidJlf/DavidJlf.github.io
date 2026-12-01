@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0L10 3 0 6Z" fill="#477d9b"/></marker></defs>
+  <rect width="1200" height="580" rx="32" fill="#f7fafb"/>
+  <text x="65" y="65" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#071827">EVIDENCE-GUIDED SCENARIO REPAIR</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="55" y="145" width="205" height="155" rx="24" fill="#eaf4f8" stroke="#9fc5d8" stroke-width="2"/><text x="158" y="200" font-size="22" font-weight="700" fill="#174d70">SOURCE</text><text x="158" y="236" font-size="17" fill="#5f7280">crash report</text><text x="158" y="264" font-size="17" fill="#5f7280">driving description</text>
+    <path d="M270 222H345" stroke="#477d9b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="360" y="125" width="220" height="195" rx="24" fill="#fff" stroke="#b5c7d1" stroke-width="2"/><text x="470" y="180" font-size="22" font-weight="700" fill="#071827">AGENT</text><text x="470" y="215" font-size="17" fill="#5f7280">facts → road geometry</text><text x="470" y="245" font-size="17" fill="#5f7280">actors → trajectories</text><text x="470" y="282" font-size="16" fill="#9a673f">uncertain translation</text>
+    <path d="M590 222H665" stroke="#477d9b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="680" y="125" width="220" height="195" rx="24" fill="#0b2b3d"/><text x="790" y="178" font-size="22" font-weight="700" fill="#fff">XML</text><text x="790" y="215" font-size="17" fill="#b7d8e7">OpenDRIVE</text><text x="790" y="245" font-size="17" fill="#b7d8e7">OpenSCENARIO</text><text x="790" y="282" font-size="16" fill="#f0bf88">valid ≠ faithful</text>
+    <path d="M910 222H985" stroke="#477d9b" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="1000" y="145" width="150" height="155" rx="24" fill="#e5f1df" stroke="#77a563" stroke-width="2"/><text x="1075" y="201" font-size="22" font-weight="700" fill="#456837">CARLA</text><text x="1075" y="237" font-size="17" fill="#62735a">execute</text><text x="1075" y="266" font-size="17" fill="#62735a">observe</text>
+    <rect x="455" y="405" width="330" height="110" rx="24" fill="#f7eee3" stroke="#d2aa7a" stroke-width="2"/><text x="620" y="450" font-size="22" font-weight="700" fill="#84552b">INDEPENDENT VALIDATOR</text><text x="620" y="482" font-size="16" fill="#75604b">trajectory · visual evidence · source fidelity</text>
+    <path d="M1075 315 C1075 410 890 460 805 460" fill="none" stroke="#477d9b" stroke-width="4" marker-end="url(#a)"/>
+    <path d="M450 460 C305 460 300 350 400 325" fill="none" stroke="#bd704b" stroke-width="4" marker-end="url(#a)"/>
+    <text x="285" y="430" font-size="17" fill="#9a563a">repair facts / XML / trajectories</text>
+  </g>
+</svg>
