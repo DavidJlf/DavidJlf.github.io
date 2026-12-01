@@ -1,3 +1,114 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "date": "2026-12-01",
+      "titleZh": "什么才算 adversarial feature？",
+      "titleEn": "What Should Count as an Adversarial Feature?",
+      "tags": ["Adversarial feature", "Measurement", "Denoising trajectory", "Carrier"],
+      "paragraphsZh": [
+        "一个常见的 measure 是直接取模型倒数第二层的表示，并把它当作 feature。这个定义在操作上可以使用，但不一定符合我们从视觉和语义上理解 feature 的方式。模型内部的某一层表示，并不会自动等价于一个人能够识别、定位并解释的 adversarial feature。",
+        "带有 target 信息的视觉线索、与攻击结果相关的模型表示，以及真正对攻击起因果作用的 adversarial feature，并不是同一个概念。红十字或红白纹路显然包含很强的 target-related information；但只凭倒数第二层的 embedding，我们仍然很难说明哪一部分证据是 adversarial 的、它何时形成，以及它通过什么路径影响最终结果。",
+        "一种可能的方向，是从 DOM，或者更直接地从扩散模型的去噪轨迹反向追踪。相关 feature 可能在噪声逐步演化为图像的过程中被生成、强化或迁移。与其只读取一个静态层的表示，也许应该沿去噪过程观察 target evidence 在什么时间、什么空间位置以及什么语义对象上出现。",
+        "第一张图属于较早期的 carrier 方式：车辆被放在猫的后方，仍是一个完整、可直接识别的背景对象。第二张图则是一个更极端、也更适合分析的 case：场景中被强行加入台灯，灯身中央又出现明显的红十字，target evidence 被压缩成局部、强烈且容易观察的视觉符号。",
+        "因此，adversarial feature 的定义也许至少需要考虑：它是否携带 target 信息；是否对攻击结果具有因果贡献；在空间和语义上依附于什么对象或背景；以及在去噪轨迹中如何出现和变化。倒数第二层表示可以继续作为一种 measurement，但不应该被直接当作 adversarial feature 本身。"
+      ],
+      "paragraphsEn": [
+        "A common measurement is to treat a model's penultimate-layer representation as a feature. This is operationally useful, but it does not necessarily match a visual or semantic understanding of a feature. An internal representation does not automatically correspond to an adversarial feature that a person can recognize, localize, and interpret.",
+        "A visual cue carrying target information, a representation correlated with an attack outcome, and an adversarial feature that causally contributes to the attack are not the same thing. A red cross or red-and-white pattern clearly carries target-related information, yet a penultimate-layer embedding alone cannot tell us which evidence is adversarial, when it emerges, or how it affects the final output.",
+        "One possible direction is to reason backward from DOM, or more directly from the diffusion denoising trajectory. Relevant features may be generated, strengthened, or relocated as noise evolves into an image. Instead of reading only a static layer, we could trace when target evidence emerges, where it appears, and which semantic object carries it throughout denoising.",
+        "The first image reflects an earlier carrier strategy: a vehicle is placed behind the cat and remains a complete, recognizable background object. The second is a more extreme and analytically useful case: a lamp is introduced with a conspicuous red cross, concentrating target evidence into a localized and interpretable visual symbol.",
+        "A useful definition may therefore need to consider whether a feature carries target information, causally contributes to the attack, depends on a particular object or background region, and evolves along the denoising trajectory. Penultimate-layer representations can remain one measurement, but they should not be treated as the adversarial feature itself."
+      ],
+      "images": [
+        {"src": "images/2026-12-01-early-background-carrier.png", "alt": "猫与背景中的车辆和 carrier 物体", "caption": "较早期的 carrier：target evidence 主要以完整背景对象出现。 / Earlier carrier: target evidence appears mainly as a complete background object."},
+        {"src": "images/2026-12-01-extreme-red-cross-carrier.png", "alt": "猫与带有红十字的台灯 carrier", "caption": "极端 case：红十字将 target-related evidence 局部化为明显的视觉符号。 / Extreme case: the red cross localizes target-related evidence into a conspicuous visual symbol."}
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "titleZh": "用少步蒸馏生成模型构造自然对抗样本",
+      "titleEn": "Natural Adversarial Examples with Distilled Few-Step Generative Models",
+      "tags": ["Research idea", "SDXL-Lightning", "FLUX-schnell", "Natural adversarial examples"],
+      "paragraphsZh": [
+        "利用蒸馏后的少步生成模型，例如 SDXL-Lightning 和 FLUX-schnell，生成具有自然外观的对抗样本。相比完整扩散模型，这类模型只需少量去噪步骤，可能显著降低攻击计算成本，并使实时生成与大规模实验更可行。",
+        "核心问题是，蒸馏不仅压缩了采样步骤，也可能改变模型的梯度场和去噪动力学。为完整扩散模型设计的对抗引导不一定能够直接迁移到少步模型；更短、更强的更新可能更容易破坏语义一致性、局部纹理或整体自然度。不过，这一点仍是待验证的研究假设，而不是已经成立的结论。",
+        "可以在相同算力预算下比较蒸馏前后的模型，同时评估攻击成功率、图像自然度和跨模型迁移性，并区分效率提升究竟来自更少的函数评估，还是来自梯度结构本身的变化。",
+        "应用动机包括实时生成、边缘部署，以及需要快速闭环测试的自动驾驶场景。目标是在保持生成效率的同时，找到攻击有效性、自然度与迁移性之间可解释且可复现的平衡。"
+      ],
+      "paragraphsEn": [
+        "Use distilled few-step generative models, such as SDXL-Lightning and FLUX-schnell, to generate natural-looking adversarial examples. Requiring only a small number of denoising steps may substantially reduce attack cost and make real-time generation and larger-scale experiments feasible.",
+        "The central question is whether distillation changes not only the number of sampling steps but also the gradient field and denoising dynamics. Guidance designed for a full diffusion model may not transfer directly to a few-step model; shorter and more aggressive updates could damage semantic consistency, local texture, or overall naturalness. This is a hypothesis to be tested, not an established result.",
+        "A controlled study could compare distilled and non-distilled models under the same compute budget while evaluating attack success, image naturalness, and cross-model transferability. It should distinguish gains caused by fewer function evaluations from changes in the gradient structure itself.",
+        "Applications include real-time generation, edge deployment, and autonomous-driving scenarios requiring rapid closed-loop testing. The goal is an interpretable and reproducible balance among efficiency, attack effectiveness, naturalness, and transferability."
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "titleZh": "双 LoRA 组合能否在没有显式对抗梯度时形成攻击？",
+      "titleEn": "Can Dual-LoRA Composition Produce an Attack without Explicit Adversarial Gradients?",
+      "tags": ["Research idea", "Dual LoRA", "LoRA merging", "Gradient-free attack"],
+      "paragraphsZh": [
+        "分别为两个概念训练 LoRA，例如一个 dog LoRA 和一个 ambulance LoRA，然后直接组合它们，测试能否在不显式加入 adversarial gradient 的情况下，让结果在保持 dog 主体的同时呈现足以诱导目标判断的 ambulance 信息。攻击可能来自两个适配器在参数空间中的组合与干涉。",
+        "难点在于 LoRA 并不是天然可组合的。两个适配器可能在相同层、相同方向或相近语义上发生冲突，导致主体身份丢失、目标概念压制主体，或者生成质量下降。能否形成攻击可能取决于 LoRA 的子空间关系、层级分布、缩放系数和合并规则。",
+        "这与之前关于 LoRA merging 的工作，特别是 Rethinking Inter-LoRA Orthogonality 及老师相关的 LoRA 研究直接相关。可以比较直接相加、加权合并、正交化和冲突感知组合，并测量 subject preservation、target evidence、攻击成功率和自然度。",
+        "关键问题是：效果究竟来自可解释的概念组合，还是来自 LoRA 冲突造成的异常表示。即使攻击失败，失败模式也能帮助解释 LoRA 何时可以组合、何时会冲突。"
+      ],
+      "paragraphsEn": [
+        "Train separate LoRAs for two concepts—for example, a dog LoRA and an ambulance LoRA—and compose them directly. The question is whether the result can preserve the dog subject while introducing enough ambulance-related evidence to induce a target prediction without an explicit adversarial gradient. The attack may arise from composition and interference in adapter parameter space.",
+        "The main difficulty is that LoRAs are not inherently composable. Two adapters may conflict in the same layers, directions, or semantic regions, causing subject identity loss, target domination, or degraded generation quality. Success may depend on subspace relationships, layer-wise allocation, scaling coefficients, and the merging rule.",
+        "This idea is related to prior LoRA-merging work, especially Rethinking Inter-LoRA Orthogonality and the related LoRA research discussed with my advisor. Direct addition, weighted merging, orthogonalization, and conflict-aware composition could be compared using subject preservation, target evidence, attack success, and naturalness.",
+        "The key question is whether any effect comes from meaningful concept composition or from pathological representations caused by adapter conflict. Even a negative result could clarify when LoRAs compose and when they conflict."
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "titleZh": "多阶段 Concept-Based Attack",
+      "titleEn": "A Multi-Stage Concept-Based Attack",
+      "tags": ["Research idea", "Concept-based attack", "Multi-stage optimization", "Semantic validity"],
+      "paragraphsZh": [
+        "把 concept-based attack 从单一阶段改成多阶段过程：先寻找能够推动 target 的概念方向，再在后续阶段分别约束主体保持、语义有效性和视觉自然度，最后检查攻击是否迁移到未参与优化的模型。每一阶段只解决一个明确问题，避免所有目标在同一步梯度中互相抵消。",
+        "一种可能的流程是：先做低成本的概念候选搜索；再使用多个白盒模型的联合损失筛选稳定方向；随后在生成或重建阶段逐步加入 subject preservation 与自然度约束；最后只在 held-out 模型上评估迁移。多阶段并不意味着简单增加攻击强度，而是把搜索、生成、修复和验证分开。",
+        "最近的三模型 pilot 说明，白盒成功并不保证图像仍然有语义，也不保证黑盒迁移。因此这个方向的首要标准不应只是 classifier score，而应同时检查输入语义、主体保持、视觉质量和 held-out transfer。研究问题是：阶段化是否能够减少目标冲突，并得到比单阶段联合优化更稳定的 Pareto 解。"
+      ],
+      "paragraphsEn": [
+        "Reformulate a concept-based attack as a multi-stage process: first identify concept directions that support the target, then constrain subject preservation, semantic validity, and visual naturalness in later stages, and finally test transfer on models excluded from optimization. Each stage addresses one explicit problem so that competing objectives do not cancel one another inside a single gradient step.",
+        "A possible pipeline is to perform low-cost concept candidate search, filter stable directions with a joint loss over several white-box models, gradually introduce subject-preservation and naturalness constraints during generation or reconstruction, and reserve held-out models for transfer evaluation. Multi-stage does not mean simply making the attack stronger; it separates search, generation, repair, and validation.",
+        "Recent three-model pilots show that white-box success does not guarantee semantic validity or black-box transfer. The primary criteria should therefore include input semantics, subject preservation, visual quality, and held-out transfer rather than classifier score alone. The research question is whether staging reduces objective conflict and yields a more stable Pareto solution than one-stage joint optimization."
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "titleZh": "从纵向路径到多峰采样的通用迁移攻击",
+      "titleEn": "Toward Transferable Attacks through Longitudinal Paths and Multimodal Sampling",
+      "tags": ["Research idea", "Transferability", "Multimodal sampling", "Longitudinal path"],
+      "paragraphsZh": [
+        "目标是寻找一种不只对单个 victim model 有效、而能跨架构迁移的通用攻击。与其只优化某个终点，可以利用前面观察到的多条曲线，在优化中加入 longitudinal 参数，把攻击看成沿路径演化的过程，并进一步通过多峰采样探索多个可能的有效区域。",
+        "直觉上，单一路径容易过拟合某个模型的局部梯度；多个峰或多条轨迹则可能覆盖不同模型共享的 target evidence。可以比较单峰采样、bridge/path sampling 与更完整的多峰方法，并在联合白盒模型和 held-out 黑盒模型上分别报告 Top-1、Top-5、排名、自然度和主体保持。",
+        "现有的小规模 plain-versus-bridge pilot 还不能说明迁移性得到提升：黑盒 Top-1 只出现极小变化，Top-5 没有改善，而且当前 bridge 也不是完整的条件采样或 Metropolis–Hastings 实现。因此，多峰采样目前应被写成待验证方向，重点是定义真正不同的 mode、保持语义质量，并用配对实验和不确定性分析判断它是否带来稳定迁移。"
+      ],
+      "paragraphsEn": [
+        "The goal is a general attack that transfers across architectures rather than succeeding only on one victim model. Instead of optimizing a single endpoint, a longitudinal parameter could describe movement along the previously observed curves, while multimodal sampling explores several potentially effective regions.",
+        "A single path may overfit a model's local gradient, whereas multiple modes or trajectories may capture target evidence shared by different models. Single-mode sampling, bridge/path sampling, and a fuller multimodal method could be compared on joint white-box models and held-out black-box models using Top-1, Top-5, rank, naturalness, and subject preservation.",
+        "The existing small plain-versus-bridge pilot does not establish improved transfer: black-box Top-1 changed only marginally, Top-5 did not improve, and the bridge was not a complete conditional-sampling or Metropolis–Hastings implementation. Multimodal sampling should therefore remain a hypothesis, with emphasis on defining genuinely distinct modes, preserving semantic quality, and using paired evaluation with uncertainty analysis."
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "titleZh": "利用背景—主体绑定隐藏 Target Evidence",
+      "titleEn": "Hiding Target Evidence through Background–Subject Associations",
+      "tags": ["Research idea", "Background bias", "Causal inference", "Carrier"],
+      "paragraphsZh": [
+        "金毛与草地在训练分布中可能具有很强的共现关系，而金毛与雪地的绑定较弱。这个差异提示：背景并不是中性的装饰，它可能参与模型对主体的识别，也可能决定一个外来概念能否自然地被藏进场景。",
+        "一个研究方向是把 carrot 等 target evidence 融入与主体高度相关的背景中，再与低相关或反事实背景比较。例如，在草地和雪地中分别放入相同强度、相同位置的 carrot 证据，观察攻击成功率、主体保持和视觉自然度是否不同。如果效果只在训练相关背景中增强，那么模型可能利用了主体—背景的统计绑定，而不只是识别局部 carrot 纹理。",
+        "这与因果推断相关：需要区分背景与主体的相关性、背景对预测的因果贡献，以及 carrier 与背景发生交互后产生的额外作用。可以通过背景替换、位置干预、证据强度控制和反事实配对，估计 background、target evidence 与 subject identity 的主效应和交互效应。",
+        "核心问题是：能否利用训练分布中的背景偏差，让 target evidence 更隐蔽、更自然且更容易影响模型；以及这种作用究竟来自因果机制，还是数据共现造成的捷径。"
+      ],
+      "paragraphsEn": [
+        "Golden retrievers may be strongly associated with grass in the training distribution, whereas their association with snow is weaker. This suggests that background is not neutral decoration: it can participate in subject recognition and may determine whether an external concept can be hidden naturally inside a scene.",
+        "One direction is to embed target evidence such as a carrot into backgrounds with different levels of subject association. The same carrot evidence could be placed at matched strength and location in grass and snow scenes, then compared on attack success, subject preservation, and visual naturalness. If the effect is stronger only in the training-associated background, the model may be exploiting subject–background binding rather than merely recognizing a local carrot texture.",
+        "The causal question is to separate correlation between subject and background, the causal contribution of background to prediction, and the additional interaction created when a carrier is embedded in that background. Background replacement, position interventions, evidence-strength controls, and counterfactual pairs could estimate the main and interaction effects of background, target evidence, and subject identity.",
+        "The core question is whether background bias in the training distribution can make target evidence more concealed, natural, and influential—and whether that effect reflects a causal mechanism or a shortcut produced by co-occurrence."
+      ]
+    }
+  ]
 }

@@ -41,11 +41,21 @@ const renderPost = (post) => {
     meta.append(tags);
   }
 
-  article.append(meta, createText("h3", "", post.title));
+  article.append(meta, createText("h3", "", post.titleZh || post.title));
+  if (post.titleEn) article.append(createText("p", "post-title-en", post.titleEn));
 
   const body = document.createElement("div");
   body.className = "post-body";
-  (post.paragraphs || []).forEach((paragraph) => body.append(createText("p", "", paragraph)));
+  const paragraphsZh = post.paragraphsZh || post.paragraphs || [];
+  const paragraphsEn = post.paragraphsEn || [];
+  if (paragraphsZh.length) {
+    body.append(createText("h4", "language-label", "中文"));
+    paragraphsZh.forEach((paragraph) => body.append(createText("p", "", paragraph)));
+  }
+  if (paragraphsEn.length) {
+    body.append(createText("h4", "language-label", "English"));
+    paragraphsEn.forEach((paragraph) => body.append(createText("p", "", paragraph)));
+  }
   article.append(body);
 
   if (post.images?.length) {
