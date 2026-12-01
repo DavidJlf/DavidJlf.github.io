@@ -20,8 +20,8 @@
         "A useful definition may therefore need to consider whether a feature carries target information, causally contributes to the attack, depends on a particular object or background region, and evolves along the denoising trajectory. Penultimate-layer representations can remain one measurement, but they should not be treated as the adversarial feature itself."
       ],
       "images": [
-        {"src": "images/2026-12-01-early-background-carrier.png", "alt": "猫与背景中的车辆和 carrier 物体", "caption": "较早期的 carrier：target evidence 主要以完整背景对象出现。 / Earlier carrier: target evidence appears mainly as a complete background object."},
-        {"src": "images/2026-12-01-extreme-red-cross-carrier.png", "alt": "猫与带有红十字的台灯 carrier", "caption": "极端 case：红十字将 target-related evidence 局部化为明显的视觉符号。 / Extreme case: the red cross localizes target-related evidence into a conspicuous visual symbol."}
+        {"src": "images/2026-12-01-early-background-carrier.png", "alt": "猫与背景中的车辆和 carrier 物体", "captionZh": "较早期的 carrier：target evidence 主要以完整背景对象出现。", "captionEn": "Earlier carrier: target evidence appears mainly as a complete background object."},
+        {"src": "images/2026-12-01-extreme-red-cross-carrier.png", "alt": "猫与带有红十字的台灯 carrier", "captionZh": "极端 case：红十字将 target-related evidence 局部化为明显的视觉符号。", "captionEn": "Extreme case: the red cross localizes target-related evidence into a conspicuous visual symbol."}
       ]
     },
     {
@@ -108,6 +108,28 @@
         "One direction is to embed target evidence such as a carrot into backgrounds with different levels of subject association. The same carrot evidence could be placed at matched strength and location in grass and snow scenes, then compared on attack success, subject preservation, and visual naturalness. If the effect is stronger only in the training-associated background, the model may be exploiting subject–background binding rather than merely recognizing a local carrot texture.",
         "The causal question is to separate correlation between subject and background, the causal contribution of background to prediction, and the additional interaction created when a carrier is embedded in that background. Background replacement, position interventions, evidence-strength controls, and counterfactual pairs could estimate the main and interaction effects of background, target evidence, and subject identity.",
         "The core question is whether background bias in the training distribution can make target evidence more concealed, natural, and influential—and whether that effect reflects a causal mechanism or a shortcut produced by co-occurrence."
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "titleZh": "RP：用环境变化测试自动驾驶视觉与制动",
+      "titleEn": "RP: Testing Autonomous-Driving Perception and Braking under Environmental Variations",
+      "tags": ["Research idea", "Autonomous driving", "Scenario variation", "Perception safety"],
+      "paragraphsZh": [
+        "在 RP 场景中，一辆自动驾驶汽车驶入隧道，并在前方遇到一辆静止车辆。强烈的隧道出口眩光可能让视觉系统更晚发现障碍物，导致车辆无法及时停车；当光照减弱时，系统可能重新看见前车并成功制动。",
+        "这个场景可以进一步加入雨、雪、湿路面和不同光照强度等 variation，观察同一个驾驶事件在不同环境条件下是否产生不同结果。重点是系统化地定位感知与制动从成功变为失败的条件边界，而不是只测试单一极端场景。"
+      ],
+      "paragraphsEn": [
+        "In the RP scenario, an autonomous vehicle enters a tunnel and encounters a stationary car ahead. Strong glare near the tunnel exit may delay visual detection and prevent timely braking, while weaker illumination may allow the perception system to detect the vehicle and stop safely.",
+        "The same event can be varied across rain, snow, wet roads, and multiple illumination levels. These variations help identify the conditions under which perception and braking change from success to failure rather than testing only one extreme scenario."
+      ],
+      "images": [
+        {
+          "src": "images/2026-12-01-rp-tunnel-variation.png",
+          "alt": "自动驾驶汽车在强光隧道出口接近静止车辆的研究示意图",
+          "captionZh": "隧道出口强光、湿路面与前方静止车辆组成的自动驾驶感知 variation。",
+          "captionEn": "An autonomous-driving perception variation combining tunnel-exit glare, a wet road, and a stationary vehicle ahead."
+        }
       ]
     }
   ]
