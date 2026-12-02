@@ -91,16 +91,16 @@
       "paragraphsZh": [
         "目标是寻找一种不只对单个 victim model 有效、而能跨架构迁移的通用攻击。不同 victim model 可以对应不同的有效分布区域；真正可迁移的样本可能位于这些分布的重叠或连接区域。",
         "除了沿 longitudinal 路径移动，还可以从多个峰或多个 mode 进行采样，而不是只沿一条局部梯度路径前进。多个采样峰可能覆盖不同模型共享的 target evidence，再从中选择同时接近多个 victim distribution 的候选。",
-        "研究重点是如何定义和发现真正不同的 mode，并在保持图像语义与自然度的同时，提高跨模型 ASR。老师图中的多个 victim distributions 可以作为几何直觉：采样不只寻找某一个模型的最优点，而是寻找能够跨越或连接多个分布的区域。"
+        "研究重点是如何定义和发现真正不同的 mode，并在保持图像语义与自然度的同时，提高跨模型 ASR。Concept-Based Attack 图中的多个 victim distributions 可以作为几何直觉：采样不只寻找某一个模型的最优点，而是寻找能够跨越或连接多个分布的区域。"
       ],
       "paragraphsEn": [
         "The goal is a general attack that transfers across architectures rather than succeeding only on one victim model. Different victim models may define different effective distribution regions, while transferable examples may lie in their overlap or in regions that connect them.",
         "In addition to moving along a longitudinal path, the attack could sample from multiple peaks or modes rather than following one local gradient trajectory. Different peaks may capture target evidence shared by different models, after which candidates close to several victim distributions can be selected.",
-        "The research problem is to define and discover genuinely different modes while preserving image semantics and naturalness and improving cross-model ASR. The multiple victim distributions in the reference figure provide the geometric intuition: sampling should search not only for one model's optimum, but for regions that bridge or cover several distributions."
+        "The research problem is to define and discover genuinely different modes while preserving image semantics and naturalness and improving cross-model ASR. The multiple victim distributions in the Concept-Based Attack figure provide the geometric intuition: sampling should search not only for one model's optimum, but for regions that bridge or cover several distributions."
       ],
       "images": [
         {"src": "images/multipeak-transfer.svg", "alt": "多个采样峰连接到三个模型的迁移性示意图", "captionZh": "从多个峰或 mode 采样，再寻找能够覆盖多个模型共享 evidence 的候选。", "captionEn": "Sample from multiple peaks or modes, then search for candidates that cover evidence shared across models."},
-        {"src": "images/2026-12-01-transfer-distributions.png", "alt": "多个 victim distributions 的重叠与连接区域", "captionZh": "老师图中的多个 victim distributions 提供迁移性的几何直觉：寻找共享、重叠或连接区域。", "captionEn": "The multiple victim distributions in the reference figure provide a geometric intuition for transfer through shared, overlapping, or connecting regions."}
+        {"src": "images/2026-12-01-transfer-distributions.png", "alt": "多个 victim distributions 的重叠与连接区域", "captionZh": "Concept-Based Attack 图中的多个 victim distributions 提供迁移性的几何直觉：寻找共享、重叠或连接区域。", "captionEn": "The multiple victim distributions in the Concept-Based Attack figure provide a geometric intuition for transfer through shared, overlapping, or connecting regions."}
       ]
     },
     {
