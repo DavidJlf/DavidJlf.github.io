@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0L10 3 0 6Z" fill="#487d9b"/></marker></defs>
+  <rect width="1200" height="560" rx="32" fill="#f7fafb"/>
+  <text x="70" y="70" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#071827">MULTIPEAK SAMPLING FOR TRANSFERABILITY</text>
+  <path d="M70 395 C165 370 170 165 255 180 S345 410 435 335 S520 105 610 165 S680 405 770 330" fill="none" stroke="#86b3c8" stroke-width="7"/>
+  <g fill="#155b83"><circle cx="255" cy="180" r="15"/><circle cx="610" cy="165" r="15"/><circle cx="435" cy="335" r="15"/></g>
+  <g font-family="Arial,sans-serif" font-size="16" fill="#5f7280"><text x="220" y="145">mode A</text><text x="575" y="130">mode B</text><text x="400" y="375">bridge</text></g>
+  <path d="M775 280H865" stroke="#487d9b" stroke-width="4" marker-end="url(#a)"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <circle cx="940" cy="205" r="78" fill="#d8edf4" stroke="#4e88a5" stroke-width="3"/><text x="940" y="200" font-size="20" font-weight="700" fill="#174d70">MODEL A</text><text x="940" y="228" font-size="15" fill="#5f7280">white-box</text>
+    <circle cx="1045" cy="305" r="78" fill="#e8e0f3" stroke="#806aa5" stroke-width="3"/><text x="1045" y="300" font-size="20" font-weight="700" fill="#554273">MODEL B</text><text x="1045" y="328" font-size="15" fill="#6f6380">held-out</text>
+    <circle cx="915" cy="390" r="78" fill="#e5f1df" stroke="#6d9b58" stroke-width="3"/><text x="915" y="385" font-size="20" font-weight="700" fill="#456837">MODEL C</text><text x="915" y="413" font-size="15" fill="#62735a">held-out</text>
+    <text x="1000" y="510" font-size="18" fill="#5f7280">shared evidence across models?</text>
+  </g>
+</svg>

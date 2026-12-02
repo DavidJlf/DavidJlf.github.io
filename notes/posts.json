@@ -24,7 +24,7 @@
       "images": [
         {"src": "images/2026-12-01-early-background-carrier.png", "alt": "猫与背景中的车辆和 carrier 物体", "captionZh": "较早期的 carrier：target evidence 主要以完整背景对象出现。", "captionEn": "Earlier carrier: target evidence appears mainly as a complete background object."},
         {"src": "images/2026-12-01-extreme-red-cross-carrier.png", "alt": "猫与带有红十字的台灯 carrier", "captionZh": "Corner case：只有把攻击逼到极端后，红十字才作为高度局部化的 target evidence 出现。", "captionEn": "Corner case: the red cross emerged as highly localized target evidence only after the attack was pushed to an extreme."},
-        {"src": "images/2026-12-01-concept-based-carrier-example.png", "alt": "Concept-Based Adversarial Attack 将金鱼特征逼到狗上的示例", "captionZh": "Concept-Based Attack 中，狗本身被迫承载金鱼 target 的特征，可视为一种非主动、非显式的 carrier。", "captionEn": "In Concept-Based Attack, the dog is forced to carry goldfish-target features, forming an implicit rather than deliberately introduced carrier."}
+        {"src": "images/2026-12-01-concept-based-goldfish-head-features.png", "alt": "两张狗头上出现金鱼 target 特征的红圈示例", "captionZh": "红圈中的橙红色头部结构不是普通帽子，而是 Concept-Based Attack 把金鱼 target 的视觉特征逼到狗身上形成的结果；狗本身因此成为一种非主动、非显式的 carrier。", "captionEn": "The orange-red head structures inside the circles are not ordinary hats. They are goldfish-target visual features forced onto the dogs by Concept-Based Attack, making the dogs implicit rather than deliberately introduced carriers."}
       ]
     },
     {
@@ -66,16 +66,22 @@
       "date": "2026-12-01",
       "titleZh": "多阶段 Concept-Based Attack",
       "titleEn": "A Multi-Stage Concept-Based Attack",
+      "galleryLayout": "stacked",
       "tags": ["Research idea", "Concept-based attack", "Multi-stage optimization", "Semantic validity"],
       "paragraphsZh": [
         "如果直接把金毛推向 ambulance，语义跨度太大，图像容易不自然；在 adversarial strength 较低时，target evidence 也可能不足，导致 ASR 上不去。",
-        "多阶段方法可以寻找一条更平滑的概念路径，例如金毛 → 泰迪犬 → 泰迪熊 → 毛绒玩偶 → 带红白或应急元素的物体 → ambulance。中间概念不一定固定，关键是逐步缩小相邻阶段的语义距离，并比较它与直接金毛 → ambulance 路径在自然度、主体保持和 ASR 上的差异。"
+        "多阶段方法可以寻找一条更平滑的概念路径，例如金毛 → 泰迪犬 → 泰迪熊 → 毛绒玩偶 → 带红白或应急元素的物体 → ambulance。中间概念不一定固定，关键是逐步缩小相邻阶段的语义距离，并比较它与直接金毛 → ambulance 路径在自然度、主体保持和 ASR 上的差异。",
+        "这里的阶段表示 concept space 中的优化路径，不代表最终图片会真的从金毛逐步变成泰迪熊或 ambulance。在普通攻击强度下，主体仍应保持为同一只金毛，外观和场景基本不变；变化主要是少量 target-related evidence 被逐步写入局部纹理、背景或 carrier。"
       ],
       "paragraphsEn": [
         "A direct golden-retriever-to-ambulance transition spans a large semantic gap and may produce unnatural images. At low adversarial strength, it may also fail to introduce enough target evidence, leaving ASR low.",
-        "A multi-stage method could search for a smoother path, such as golden retriever → teddy dog → teddy bear → plush toy → an object with red-and-white or emergency cues → ambulance. The intermediate concepts need not be fixed; the key is to reduce the semantic distance between adjacent stages and compare the staged path with the direct golden-retriever-to-ambulance route in naturalness, subject preservation, and ASR."
+        "A multi-stage method could search for a smoother path, such as golden retriever → teddy dog → teddy bear → plush toy → an object with red-and-white or emergency cues → ambulance. The intermediate concepts need not be fixed; the key is to reduce the semantic distance between adjacent stages and compare the staged path with the direct golden-retriever-to-ambulance route in naturalness, subject preservation, and ASR.",
+        "These stages describe an optimization path in concept space, not a literal sequence in which the final image visibly morphs from a golden retriever into a teddy bear or ambulance. Under ordinary attack strength, the subject should remain the same golden retriever and the scene should stay nearly unchanged; only subtle target-related evidence is progressively introduced through local texture, background, or a carrier."
       ],
-      "images": [{"src": "images/multistage-concept-path.svg", "alt": "从金毛经过多个中间概念到 ambulance 的多阶段路径", "captionZh": "多阶段概念路径示意：逐步寻找语义过渡，同时检查主体保持与最终迁移。", "captionEn": "A staged concept path that searches for semantic transitions while checking subject preservation and final transfer."}]
+      "images": [
+        {"src": "images/2026-12-01-multistage-direct-vs-staged.png", "alt": "金毛到 ambulance 的直接概念路径与多阶段概念路径对比", "captionZh": "这是 concept space 中的路径示意：直接路径跨越巨大的语义距离；多阶段路径通过相邻概念逐步接近 ambulance，并不表示最终图片会按图中对象逐步变形。", "captionEn": "This is a concept-space path: the direct route crosses a large semantic gap, while the staged route approaches an ambulance through neighboring concepts. It does not imply that the final image literally morphs through these objects."},
+        {"src": "images/2026-12-01-multistage-image-space-expectation.png", "alt": "普通攻击强度下同一只金毛保持不变，仅逐步加入轻微目标证据", "captionZh": "真正的 image-space 预期：普通攻击强度下始终是同一只金毛，主体、姿态和背景基本不变，只让 target-related evidence 轻微进入局部纹理、背景或 carrier。", "captionEn": "Expected behavior in image space: under ordinary attack strength, the same golden retriever, pose, and scene remain nearly unchanged, while only subtle target-related evidence enters local texture, background, or a carrier."}
+      ]
     },
     {
       "date": "2026-12-01",
@@ -92,7 +98,10 @@
         "In addition to moving along a longitudinal path, the attack could sample from multiple peaks or modes rather than following one local gradient trajectory. Different peaks may capture target evidence shared by different models, after which candidates close to several victim distributions can be selected.",
         "The research problem is to define and discover genuinely different modes while preserving image semantics and naturalness and improving cross-model ASR. The multiple victim distributions in the reference figure provide the geometric intuition: sampling should search not only for one model's optimum, but for regions that bridge or cover several distributions."
       ],
-      "images": [{"src": "images/2026-12-01-transfer-distributions.png", "alt": "多个 victim distributions 的重叠与连接区域", "captionZh": "多个 victim distributions 提供迁移性的几何直觉：从多峰采样中寻找共享或连接区域。", "captionEn": "Multiple victim distributions provide a geometric intuition for transfer: use multimodal sampling to search for shared or connecting regions."}]
+      "images": [
+        {"src": "images/multipeak-transfer.svg", "alt": "多个采样峰连接到三个模型的迁移性示意图", "captionZh": "从多个峰或 mode 采样，再寻找能够覆盖多个模型共享 evidence 的候选。", "captionEn": "Sample from multiple peaks or modes, then search for candidates that cover evidence shared across models."},
+        {"src": "images/2026-12-01-transfer-distributions.png", "alt": "多个 victim distributions 的重叠与连接区域", "captionZh": "老师图中的多个 victim distributions 提供迁移性的几何直觉：寻找共享、重叠或连接区域。", "captionEn": "The multiple victim distributions in the reference figure provide a geometric intuition for transfer through shared, overlapping, or connecting regions."}
+      ]
     },
     {
       "date": "2026-12-01",

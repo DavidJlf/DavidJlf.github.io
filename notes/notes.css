@@ -183,6 +183,15 @@ h3 { font-size: 25px; }
   margin-top: 28px;
 }
 
+.gallery-stacked {
+  grid-template-columns: 1fr;
+}
+
+.gallery-stacked .gallery-button img {
+  max-height: 620px;
+  object-fit: contain;
+}
+
 .gallery-button {
   display: block;
   overflow: hidden;

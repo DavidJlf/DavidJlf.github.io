@@ -80,6 +80,7 @@ const renderPost = (post, index) => {
   if (post.images?.length) {
     const gallery = document.createElement("div");
     gallery.className = "gallery";
+    if (post.galleryLayout === "stacked") gallery.classList.add("gallery-stacked");
     post.images.forEach((image) => {
       const button = document.createElement("button");
       button.type = "button";
