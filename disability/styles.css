@@ -144,7 +144,7 @@ dialog figcaption { padding: .45rem 0 .1rem; font-size: .94rem; }
 .data-reading article { border: 1px solid var(--line); padding: .9rem; }
 .data-reading h3 { font-size: 1.45rem; }
 .data-reading p { margin-block: .45rem; }
-.talk-player { display: block; width: min(100%, 28rem); height: auto; aspect-ratio: 9 / 16; background: var(--deep); }
+.talk-player { display: block; width: min(100%, 64rem); height: auto; aspect-ratio: 16 / 9; background: var(--deep); }
 @media (max-width: 48rem) {
   .study-row { grid-template-columns: 1fr; }
   .data-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
