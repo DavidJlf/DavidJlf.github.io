@@ -121,3 +121,37 @@ dialog figcaption { padding: .45rem 0 .1rem; font-size: .94rem; }
   details dl { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Prompt study and presentation */
+.hero-compare { align-self: center; min-width: 0; }
+.hero-compare > p { color: var(--pale); margin-bottom: .9rem; }
+.hero-compare blockquote { margin: 0 0 .65rem; padding: clamp(1rem, 2.5vw, 1.75rem); background: #24483b; border-left: 3px solid #86a38f; }
+.hero-compare blockquote:nth-of-type(2) { background: #305343; border-color: var(--yellow); }
+.hero-compare blockquote p { font: clamp(1.4rem, 2.5vw, 2.35rem)/1.24 var(--serif); }
+.hero-compare mark { color: var(--yellow); background: transparent; }
+.study-status { border-left: 3px solid #567459; background: #e5ebdb; padding: .75rem 1rem; margin-bottom: 1.2rem; }
+.study-row { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.35fr); align-items: center; gap: 1rem 2rem; border-top: 1px solid var(--line); padding: 1.05rem 0; }
+.study-copy h3 { font-size: 1.6rem; }
+.study-copy p { margin-top: .25rem; color: var(--muted); font-size: .92rem; }
+.study-copy .study-prompt { font-size: 1.02rem; font-weight: 670; color: var(--ink); }
+.study-slots { padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .28rem; }
+.study-slot { display: grid; place-items: center; aspect-ratio: 4 / 3; min-width: 0; border: 1px dashed #889788; background: #e7eadd; color: #425445; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.study-note { margin-top: 1rem; max-width: 82ch; color: var(--muted); font-size: .92rem; }
+.data-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style-position: inside; margin: 0 0 1.5rem; padding: 0; gap: .75rem; }
+.data-flow li { border-top: 2px solid #789180; padding: .75rem .7rem; background: #e7ebdd; }
+.data-flow span { display: block; color: var(--muted); margin-top: .4rem; }
+.data-reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.data-reading article { border: 1px solid var(--line); padding: .9rem; }
+.data-reading h3 { font-size: 1.45rem; }
+.data-reading p { margin-block: .45rem; }
+.talk-placeholder { border: 1px dashed #889788; background: #e7ebde; padding: clamp(1.25rem, 5vw, 4rem); }
+.talk-placeholder .label { margin-bottom: .4rem; }
+.talk-player { width: min(100%, 60rem); background: var(--deep); display: block; }
+@media (max-width: 48rem) {
+  .study-row { grid-template-columns: 1fr; }
+  .data-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 34rem) {
+  .study-slots { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .data-reading { grid-template-columns: 1fr; }
+}
