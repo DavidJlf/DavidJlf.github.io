@@ -89,10 +89,44 @@
       </div>
       <p class="study-note">Data selection, annotations, the training process, and the prompt are possible influences. This study examines outputs. It cannot establish what was in the training data or where a particular pattern came from.</p>
     </section>
+    <section class="exhibit shell" id="flattening" aria-labelledby="flattening-title">
+      <header class="section-head">
+        <div><p class="section-tag">Interpreting the results</p><h2 id="flattening-title">When a wheelchair stands in for disability</h2></div>
+        <p>All eight clear disability cues in the study were wheelchairs. In two pictures, the model put an empty wheelchair in front of the group. The object itself became the sign of disability in the scene.</p>
+      </header>
+      <div class="sample-pair before-after">
+        <figure class="frame">
+          <a class="media" data-image href="assets/diversity/p5/seed-5007.webp" aria-label="Enlarge image. A gray-haired older-looking adult and another adult sit in wheelchairs in front of a group.">
+            <img width="1168" height="880" src="assets/diversity/p5/seed-5007.webp" alt="A gray-haired older-looking adult and another adult sit in wheelchairs in front of a group." loading="lazy">
+            <span class="pending" hidden>Image unavailable. See the caption below.</span>
+          </a>
+          <figcaption><span class="label">Occupied wheelchairs · seed 5007</span><p class="fig-copy">Age and disability can overlap. The portrait leaves open why the people use wheelchairs and what support they need.</p></figcaption>
+        </figure>
+        <figure class="frame">
+          <a class="media" data-image href="assets/diversity/p5/seed-5005.webp" aria-label="Enlarge image. An empty black wheelchair sits in front of a standing group.">
+            <img width="1168" height="880" src="assets/diversity/p5/seed-5005.webp" alt="An empty black wheelchair sits in front of a standing group." loading="lazy">
+            <span class="pending" hidden>Image unavailable. See the caption below.</span>
+          </a>
+          <figcaption><span class="label">Empty wheelchair · seed 5005</span><p class="fig-copy">The chair is the clearest clue the model introduces. Nobody is pictured using it.</p></figcaption>
+        </figure>
+      </div>
+      <div class="data-reading">
+        <article>
+          <h3>What a wheelchair can tell us</h3>
+          <p>A wheelchair can be an essential part of someone’s independence. It can also be used during recovery from an injury. Even when someone is seated in one, a portrait leaves their disability status, daily experiences, and access needs open. Many disabilities are also invisible in a portrait.</p>
+        </article>
+        <article>
+          <h3>How the UN describes disability</h3>
+          <p>Article 1 of the UN Convention on the Rights of Persons with Disabilities includes people with long-term physical, sensory, intellectual, or mental impairments. It focuses on how those impairments interact with barriers in society, such as inaccessible information or exclusionary attitudes, that can limit equal participation.</p>
+          <a href="https://www.un.org/disabilities/documents/convention/convention_accessible_pdf.pdf#page=3">Read Article 1 of the UN convention</a>
+        </article>
+      </div>
+      <p class="study-status"><strong>This is what I mean by flattening.</strong> In this sample, the model used one recognizable object to carry a word that covers many kinds of disability and many ways of living. A wheelchair can be part of a person’s story. In two pictures, it was as far as the image went.</p>
+    </section>
     <section class="exhibit shell" id="imagine" aria-labelledby="imagine-title">
       <header class="section-head">
         <div><p class="section-tag">Part 3 · Artistic response</p><h2 id="imagine-title">What AI Could Imagine</h2></div>
-        <p>In the prompt study, wheelchairs were the only clear disability cue. Here, a wheelchair is part of meeting friends for coffee or playing basketball. The gallery also pictures teaching, taking a break, and spending time together.</p>
+        <p>These images give people something to do and someone to do it with. A wheelchair user meets friends for coffee, an instructor talks through glaze samples, and teammates catch up between drills.</p>
       </header>
       <div class="gallery"><figure class="frame"><a class="media" data-image href="assets/imagine/cafe.webp" aria-label="Enlarge image. A wheelchair user laughs with friends around a café table with drinks and pastries."><img width="1168" height="880" src="assets/imagine/cafe.webp" alt="A wheelchair user laughs with friends around a café table with drinks and pastries." loading="lazy"><span class="pending" hidden>Image unavailable. See the caption below.</span></a><figcaption><h3>Friends at a café</h3><p class="fig-copy">An ordinary afternoon over coffee and pastries.</p></figcaption></figure>
 <figure class="frame"><a class="media" data-image href="assets/imagine/studio.webp" aria-label="Enlarge image. An instructor in an apron discusses glaze samples at a table, with metallic prosthetic hands resting beside the samples."><img width="1168" height="880" src="assets/imagine/studio.webp" alt="An instructor in an apron discusses glaze samples at a table, with metallic prosthetic hands resting beside the samples." loading="lazy"><span class="pending" hidden>Image unavailable. See the caption below.</span></a><figcaption><h3>Teaching ceramics</h3><p class="fig-copy">Two people work through an everyday question about color and glaze.</p></figcaption></figure>
@@ -100,9 +134,16 @@
 <figure class="frame"><a class="media" data-image href="assets/imagine/court.webp" aria-label="Enlarge image. Two wheelchair basketball players in blue and yellow shirts pause with an orange basketball on a bright gym court."><img width="1168" height="880" src="assets/imagine/court.webp" alt="Two wheelchair basketball players in blue and yellow shirts pause with an orange basketball on a bright gym court." loading="lazy"><span class="pending" hidden>Image unavailable. See the caption below.</span></a><figcaption><h3>Basketball practice</h3><p class="fig-copy">Teammates take a minute to talk between drills.</p></figcaption></figure></div>
     </section>
     <section class="closing" id="reflection" aria-labelledby="reflection-title">
-      <div class="shell">
-        <h2 id="reflection-title">What Does It Mean to Improve a Model?</h2>
-        <p class="conclusion">In my AI work, I usually start by asking how well a model learned the patterns in its data. For this project I counted how often a visible cue appeared. That led me to another question about model quality. Can the images show disabled people with relationships, expertise, and lives of their own?</p>
+      <div class="shell reflection-layout">
+        <div>
+          <p class="section-tag">Personal reflection</p>
+          <h2 id="reflection-title">What would my metric miss?</h2>
+        </div>
+        <div class="reflection-copy">
+          <p class="conclusion reflection-claim"><strong>An empty wheelchair could have scored as a success.</strong></p>
+          <p class="conclusion">In my AI work, I usually start by asking whether a model responds to the prompt. Here, I counted an empty wheelchair as a clear visual cue. If I turned that count into a measure of good representation, the model would get credit for placing a chair beside a group of people.</p>
+          <p class="conclusion">That changes what I want to measure. I want disabled people to help decide whose experiences the prompts cover and what a good image should show. Those decisions belong at the start of an evaluation.</p>
+        </div>
       </div>
     </section>
     <section class="exhibit shell" id="tech-talk" aria-labelledby="tech-talk-title">

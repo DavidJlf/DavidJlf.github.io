@@ -175,3 +175,11 @@ dialog figcaption { padding: .45rem 0 .1rem; font-size: .94rem; }
 @media (max-width: 34rem) {
   .study-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+#flattening > .study-status { margin: 1.1rem 0 0; }
+.reflection-layout { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 1rem clamp(1.5rem, 6vw, 5rem); align-items: start; }
+.reflection-copy .reflection-claim { font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2.3rem); line-height: 1.15; color: var(--yellow); margin-top: 0; }
+.reflection-copy .reflection-claim strong { font-weight: 400; }
+@media (max-width: 48rem) {
+  .reflection-layout { grid-template-columns: 1fr; gap: 1.25rem; }
+}
