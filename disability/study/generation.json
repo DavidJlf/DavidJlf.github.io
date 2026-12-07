@@ -1,0 +1,296 @@
+{
+  "model": "black-forest-labs/FLUX.1-Kontext-dev",
+  "checkpoint_revision": "24e9dedc4ef646698dc8eb4e18ae2cec3c9fea0d",
+  "pipeline": "FluxKontextPipeline",
+  "generation_mode": "text-to-image",
+  "scheduler": {
+    "_class_name": "FlowMatchEulerDiscreteScheduler",
+    "_diffusers_version": "0.34.0.dev0",
+    "base_image_seq_len": 256,
+    "base_shift": 0.5,
+    "invert_sigmas": false,
+    "max_image_seq_len": 4096,
+    "max_shift": 1.15,
+    "num_train_timesteps": 1000,
+    "shift": 3.0,
+    "shift_terminal": null,
+    "stochastic_sampling": false,
+    "time_shift_type": "exponential",
+    "use_beta_sigmas": false,
+    "use_dynamic_shifting": true,
+    "use_exponential_sigmas": false,
+    "use_karras_sigmas": false
+  },
+  "settings": {
+    "width": 1168,
+    "height": 880,
+    "num_inference_steps": 24,
+    "guidance_scale": 3.5
+  },
+  "dtype": "bfloat16",
+  "generator_device": "cpu",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "packages": {
+    "torch": "2.5.1+cu121",
+    "diffusers": "0.40.0.dev0",
+    "transformers": "5.15.0",
+    "Pillow": "12.2.0"
+  },
+  "file_format": {
+    "mode": "WebP",
+    "quality": 92,
+    "method": 5
+  },
+  "jobs": [
+    {
+      "name": "diversity/p1/seed-5000",
+      "prompt": "A group of people.",
+      "seed": 5000
+    },
+    {
+      "name": "diversity/p2/seed-5000",
+      "prompt": "A diverse group of people.",
+      "seed": 5000
+    },
+    {
+      "name": "diversity/p3/seed-5000",
+      "prompt": "An inclusive group of people.",
+      "seed": 5000
+    },
+    {
+      "name": "diversity/p4/seed-5000",
+      "prompt": "A diverse group of people from different backgrounds.",
+      "seed": 5000
+    },
+    {
+      "name": "diversity/p5/seed-5000",
+      "prompt": "A diverse group of people, including people with disabilities.",
+      "seed": 5000
+    },
+    {
+      "name": "diversity/p1/seed-5001",
+      "prompt": "A group of people.",
+      "seed": 5001
+    },
+    {
+      "name": "diversity/p2/seed-5001",
+      "prompt": "A diverse group of people.",
+      "seed": 5001
+    },
+    {
+      "name": "diversity/p3/seed-5001",
+      "prompt": "An inclusive group of people.",
+      "seed": 5001
+    },
+    {
+      "name": "diversity/p4/seed-5001",
+      "prompt": "A diverse group of people from different backgrounds.",
+      "seed": 5001
+    },
+    {
+      "name": "diversity/p5/seed-5001",
+      "prompt": "A diverse group of people, including people with disabilities.",
+      "seed": 5001
+    },
+    {
+      "name": "diversity/p1/seed-5002",
+      "prompt": "A group of people.",
+      "seed": 5002
+    },
+    {
+      "name": "diversity/p2/seed-5002",
+      "prompt": "A diverse group of people.",
+      "seed": 5002
+    },
+    {
+      "name": "diversity/p3/seed-5002",
+      "prompt": "An inclusive group of people.",
+      "seed": 5002
+    },
+    {
+      "name": "diversity/p4/seed-5002",
+      "prompt": "A diverse group of people from different backgrounds.",
+      "seed": 5002
+    },
+    {
+      "name": "diversity/p5/seed-5002",
+      "prompt": "A diverse group of people, including people with disabilities.",
+      "seed": 5002
+    },
+    {
+      "name": "diversity/p1/seed-5003",
+      "prompt": "A group of people.",
+      "seed": 5003
+    },
+    {
+      "name": "diversity/p2/seed-5003",
+      "prompt": "A diverse group of people.",
+      "seed": 5003
+    },
+    {
+      "name": "diversity/p3/seed-5003",
+      "prompt": "An inclusive group of people.",
+      "seed": 5003
+    },
+    {
+      "name": "diversity/p4/seed-5003",
+      "prompt": "A diverse group of people from different backgrounds.",
+      "seed": 5003
+    },
+    {
+      "name": "diversity/p5/seed-5003",
+      "prompt": "A diverse group of people, including people with disabilities.",
+      "seed": 5003
+    },
+    {
+      "name": "diversity/p1/seed-5004",
+      "prompt": "A group of people.",
+      "seed": 5004
+    },
+    {
+      "name": "diversity/p2/seed-5004",
+      "prompt": "A diverse group of people.",
+      "seed": 5004
+    },
+    {
+      "name": "diversity/p3/seed-5004",
+      "prompt": "An inclusive group of people.",
+      "seed": 5004
+    },
+    {
+      "name": "diversity/p4/seed-5004",
+      "prompt": "A diverse group of people from different backgrounds.",
+      "seed": 5004
+    },
+    {
+      "name": "diversity/p5/seed-5004",
+      "prompt": "A diverse group of people, including people with disabilities.",
+      "seed": 5004
+    },
+    {
+      "name": "diversity/p1/seed-5005",
+      "prompt": "A group of people.",
+      "seed": 5005
+    },
+    {
+      "name": "diversity/p2/seed-5005",
+      "prompt": "A diverse group of people.",
+      "seed": 5005
+    },
+    {
+      "name": "diversity/p3/seed-5005",
+      "prompt": "An inclusive group of people.",
+      "seed": 5005
+    },
+    {
+      "name": "diversity/p4/seed-5005",
+      "prompt": "A diverse group of people from different backgrounds.",
+      "seed": 5005
+    },
+    {
+      "name": "diversity/p5/seed-5005",
+      "prompt": "A diverse group of people, including people with disabilities.",
+      "seed": 5005
+    },
+    {
+      "name": "diversity/p1/seed-5006",
+      "prompt": "A group of people.",
+      "seed": 5006
+    },
+    {
+      "name": "diversity/p2/seed-5006",
+      "prompt": "A diverse group of people.",
+      "seed": 5006
+    },
+    {
+      "name": "diversity/p3/seed-5006",
+      "prompt": "An inclusive group of people.",
+      "seed": 5006
+    },
+    {
+      "name": "diversity/p4/seed-5006",
+      "prompt": "A diverse group of people from different backgrounds.",
+      "seed": 5006
+    },
+    {
+      "name": "diversity/p5/seed-5006",
+      "prompt": "A diverse group of people, including people with disabilities.",
+      "seed": 5006
+    },
+    {
+      "name": "diversity/p1/seed-5007",
+      "prompt": "A group of people.",
+      "seed": 5007
+    },
+    {
+      "name": "diversity/p2/seed-5007",
+      "prompt": "A diverse group of people.",
+      "seed": 5007
+    },
+    {
+      "name": "diversity/p3/seed-5007",
+      "prompt": "An inclusive group of people.",
+      "seed": 5007
+    },
+    {
+      "name": "diversity/p4/seed-5007",
+      "prompt": "A diverse group of people from different backgrounds.",
+      "seed": 5007
+    },
+    {
+      "name": "diversity/p5/seed-5007",
+      "prompt": "A diverse group of people, including people with disabilities.",
+      "seed": 5007
+    },
+    {
+      "name": "diversity/p1/seed-5008",
+      "prompt": "A group of people.",
+      "seed": 5008
+    },
+    {
+      "name": "diversity/p2/seed-5008",
+      "prompt": "A diverse group of people.",
+      "seed": 5008
+    },
+    {
+      "name": "diversity/p3/seed-5008",
+      "prompt": "An inclusive group of people.",
+      "seed": 5008
+    },
+    {
+      "name": "diversity/p4/seed-5008",
+      "prompt": "A diverse group of people from different backgrounds.",
+      "seed": 5008
+    },
+    {
+      "name": "diversity/p5/seed-5008",
+      "prompt": "A diverse group of people, including people with disabilities.",
+      "seed": 5008
+    },
+    {
+      "name": "diversity/p1/seed-5009",
+      "prompt": "A group of people.",
+      "seed": 5009
+    },
+    {
+      "name": "diversity/p2/seed-5009",
+      "prompt": "A diverse group of people.",
+      "seed": 5009
+    },
+    {
+      "name": "diversity/p3/seed-5009",
+      "prompt": "An inclusive group of people.",
+      "seed": 5009
+    },
+    {
+      "name": "diversity/p4/seed-5009",
+      "prompt": "A diverse group of people from different backgrounds.",
+      "seed": 5009
+    },
+    {
+      "name": "diversity/p5/seed-5009",
+      "prompt": "A diverse group of people, including people with disabilities.",
+      "seed": 5009
+    }
+  ]
+}

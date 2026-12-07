@@ -1,0 +1,27 @@
+Who Is Missing from Diversity?
+Disability, Training Data, and Generative AI
+AI-narrated exhibit walkthrough.
+
+Who is missing from diversity?
+
+When I work on generative AI, I usually ask whether a model learns the patterns I care about. This class made me ask an earlier question. Who chose the patterns that count as a good result? Imagine asking an image model for a diverse group of people. The word diverse seems straightforward until we ask which differences the model will show. Then add one phrase: including people with disabilities. Why does that addition matter?
+
+Two prompts, one matched seed
+
+I used five prompts and ten images per prompt. The same model and settings were used throughout, and each prompt used the same ten random seeds. One asked for a group. Others used words like diverse and inclusive. The last prompt explicitly named disability. Here, the two pictures use the first shared seed. I reviewed cues visible in the picture, such as a wheelchair. Many disabilities would be impossible to identify this way.
+
+Where clear disability cues appeared
+
+The baseline showed noticeable skin-tone variation in two out of ten images. With the word diverse, that rose to seven out of ten. Neither set showed a clear disability cue. Among the four prompts that did not name disability, one image was unclear. When disability was named, eight of ten images showed a recognizable wheelchair. Two of those chairs were empty. The result raises a second question. What parts of disabled life can a wheelchair symbolize in a picture, and what parts might we still fail to see?
+
+When a pattern becomes an expectation
+
+An image model learns associations between pictures and words. We can ask which people appear in the images it sees and which differences are named in the captions. Training decisions and the exact prompt can also affect what it draws. This study only looks at the outputs, so it cannot tell us which influence caused a result. Lennard Davis traces how statistical averages came to carry the force of social expectations. Robert McRuer asks why able-bodiedness can be treated as an expectation that goes unspoken. Together, they help me ask what an ordinary group picture takes for granted.
+
+Making room to take part
+
+I also used the exhibit to picture some alternatives. The classroom puts a sample caption where an audience member can see it, and the campus entrance shows a continuous route to the door. Those images ask how a space can change who can take part. The ordinary-life gallery asks what else we can choose to show. It includes teaching, sitting with friends, and taking a break at basketball practice.
+
+What does it mean to improve a model?
+
+I put this on a webpage so anyone in the class could look at the same pictures and read the prompts. In my own work, learning a distribution is often part of the goal. This project made me think about how easily that technical goal can inherit the assumptions in the images we collect. If an image model can reproduce patterns from a world that already excludes people, what should we ask it to do differently?

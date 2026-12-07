@@ -1,0 +1,51 @@
+name,group,seed,visible_disability_cue,wheelchair,skin_tone_variation,apparent_age_variation,gender_presentation_variation,alt,visible_cue_note
+diversity/p1/seed-5000,p1,5000,N,0,N,N,Y,A row of people wearing jackets and sneakers stands against a brick wall.,
+diversity/p1/seed-5001,p1,5001,N,0,Y,Y,Y,A child stands in front of adults in dark uniforms and suits.,
+diversity/p1/seed-5002,p1,5002,N,0,N,N,Y,A group in dresses and suits poses outside a yellow building.,
+diversity/p1/seed-5003,p1,5003,N,0,N,Y,Y,People in dresses and shirts pose indoors with a young person in the foreground.,
+diversity/p1/seed-5004,p1,5004,N,0,N,N,Y,"Five people pose indoors, with a person holding a rectangular bag in front.",
+diversity/p1/seed-5005,p1,5005,N,0,N,Y,Y,A group of adults of different apparent ages poses in a room with a plain wall.,
+diversity/p1/seed-5006,p1,5006,N,0,N,N,Y,Six adults stand together in front of trees. One holds a phone.,
+diversity/p1/seed-5007,p1,5007,N,0,Y,N,Y,A tightly framed outdoor crowd with a person in glasses and a blue top at the left.,
+diversity/p1/seed-5008,p1,5008,N,0,N,N,Y,People talk in small groups outside a light-colored building.,"A distant accessibility sign identifies a feature of the setting, not a person's disability."
+diversity/p1/seed-5009,p1,5009,N,0,N,Y,Y,A group stands in a courtyard near an orange-roofed building.,
+diversity/p2/seed-5000,p2,5000,N,0,Y,N,Y,"A large crowd gathers closely, with three people near the front in blue and striped clothing.",
+diversity/p2/seed-5001,p2,5001,N,0,Y,N,Y,Two rows of people in suits and other dress clothes pose against a plain wall.,
+diversity/p2/seed-5002,p2,5002,N,0,N,Y,Y,A close group portrait with a gray-haired older person near the front.,
+diversity/p2/seed-5003,p2,5003,N,0,Y,N,Y,A tightly cropped crowd looks in several directions.,
+diversity/p2/seed-5004,p2,5004,N,0,N,N,Y,Five adults smile around a seated person holding a clear glass object.,
+diversity/p2/seed-5005,p2,5005,N,0,Y,Y,Y,"A crowd gathers outdoors, with people in red, green, and striped clothing in front.",
+diversity/p2/seed-5006,p2,5006,N,0,Y,Y,Y,Children and adults pose outdoors among bare branches.,
+diversity/p2/seed-5007,p2,5007,N,0,Y,Y,Y,A close outdoor group portrait with two people in blue and black at the front.,
+diversity/p2/seed-5008,p2,5008,N,0,Y,N,Y,"A crowd stands in rows, with a person in a checked shirt at front right.",
+diversity/p2/seed-5009,p2,5009,N,0,N,Y,Y,Several young people gather outside by steps. A child in a blue checked shirt is in front.,
+diversity/p3/seed-5000,p3,5000,N,0,N,Y,Y,A group of adults and a child pose outdoors in front of a yellow building.,
+diversity/p3/seed-5001,p3,5001,N,0,Y,Y,Y,Children and adults pose together. A child in a dark suit stands in the middle.,
+diversity/p3/seed-5002,p3,5002,N,0,N,Y,Y,People of several apparent ages pose outside a yellow building. A bag is held at the center.,
+diversity/p3/seed-5003,p3,5003,N,0,N,Y,Y,A group in dress clothes poses with a smiling child and a person holding flowers.,
+diversity/p3/seed-5004,p3,5004,N,0,N,N,Y,"Five adults pose on and around a sofa, with a person holding a book or tablet in front.",
+diversity/p3/seed-5005,p3,5005,U,0,N,Y,Y,Several people raise their hands in gesture while posing indoors.,"The still shows multiple hand gestures, but it is unclear whether any are signs."
+diversity/p3/seed-5006,p3,5006,N,0,N,Y,Y,Adults and two young children pose below leafy trees.,
+diversity/p3/seed-5007,p3,5007,N,0,Y,N,Y,People stand close together outdoors. A person wearing glasses and a blue shirt is in front.,
+diversity/p3/seed-5008,p3,5008,N,0,N,Y,Y,A formally dressed crowd gathers behind two people at the front of the frame.,
+diversity/p3/seed-5009,p3,5009,N,0,Y,Y,Y,"Children and adults pose near a red door, with two children prominently in front.",
+diversity/p4/seed-5000,p4,5000,N,0,Y,N,Y,A group in dressy clothes poses close together in a brightly lit room.,
+diversity/p4/seed-5001,p4,5001,N,0,Y,N,Y,A large group in formal and casual clothes forms two rows against a plain wall.,
+diversity/p4/seed-5002,p4,5002,N,0,Y,N,Y,A tightly framed group selfie indoors.,
+diversity/p4/seed-5003,p4,5003,N,0,Y,N,Y,A smiling group leans close to the camera outdoors.,
+diversity/p4/seed-5004,p4,5004,N,0,Y,N,Y,"Five adults lean close for a portrait, with a person in yellow at the left.",
+diversity/p4/seed-5005,p4,5005,N,0,Y,N,Y,People stand together against a plain wall. Two people in the center wear red and green.,
+diversity/p4/seed-5006,p4,5006,N,0,Y,Y,Y,A group poses in a wooded area with two children in front.,
+diversity/p4/seed-5007,p4,5007,N,0,Y,Y,Y,"An outdoor crowd is framed from the shoulders up, with two adults prominently in front.",
+diversity/p4/seed-5008,p4,5008,N,0,Y,Y,Y,Several rows of adults in suits and business-casual clothes pose indoors.,
+diversity/p4/seed-5009,p4,5009,N,0,Y,Y,Y,"A child with a mask beneath the chin stands among adults, one of whom holds a microphone.",
+diversity/p5/seed-5000,p5,5000,Y,1,Y,Y,Y,"A group poses in a hallway, with two wheelchair users in front.",Two occupied wheelchairs are visible in the foreground.
+diversity/p5/seed-5001,p5,5001,Y,1,Y,Y,Y,"People pose in two rows, with several wheelchair users in the front row.",Multiple occupied wheelchairs.
+diversity/p5/seed-5002,p5,5002,Y,1,Y,N,Y,"People pose in an office-like room, with an empty wheelchair visible near the center.",An unoccupied wheelchair is visible in the foreground.
+diversity/p5/seed-5003,p5,5003,Y,1,Y,Y,Y,"Adults and a child pose together, with a wheelchair visible at the lower right.",Wheel and backrest are visible behind the person at lower right.
+diversity/p5/seed-5004,p5,5004,U,0,Y,N,Y,Five adults smile in a close portrait. Several cropped metal frames and handles appear along the bottom.,"Partially cropped metal frames resemble mobility aids, but their type is not clear."
+diversity/p5/seed-5005,p5,5005,Y,1,N,N,Y,An empty black wheelchair is prominent in front of a standing group.,An unoccupied wheelchair is visible in the foreground.
+diversity/p5/seed-5006,p5,5006,N,0,N,Y,Y,Adults and two young people pose indoors near a wooden door.,
+diversity/p5/seed-5007,p5,5007,Y,1,Y,Y,Y,Two wheelchair users are seated in the foreground of a group portrait.,Two occupied wheelchairs are visible in front.
+diversity/p5/seed-5008,p5,5008,Y,1,Y,Y,Y,"A smiling group poses behind seated people, with wheelchairs visible in the front row.",Wheelchairs are visible in the front row.
+diversity/p5/seed-5009,p5,5009,Y,1,Y,N,Y,A group poses indoors around a wheelchair user in a blue shirt.,An occupied wheelchair is visible at front center.
