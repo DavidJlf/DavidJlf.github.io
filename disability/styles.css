@@ -183,3 +183,13 @@ dialog figcaption { padding: .45rem 0 .1rem; font-size: .94rem; }
 @media (max-width: 48rem) {
   .reflection-layout { grid-template-columns: 1fr; gap: 1.25rem; }
 }
+
+.annotation-title { margin: 1.65rem 0 .5rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+#imagine .gallery { margin-top: 1rem; }
+#imagine .results-table th:nth-child(2) { width: 29%; }
+#imagine .results-table tbody th { min-width: 10rem; }
+#imagine .study-note { max-width: 88ch; }
+
+.caption-exercise { border: 1px solid var(--line); border-left: 3px solid #567459; padding: .8rem 1rem; background: #e7ebde; margin-top: 1.05rem; }
+.caption-exercise summary { font-size: 1rem; }
+.caption-exercise > p { max-width: 80ch; margin-top: .6rem; }
