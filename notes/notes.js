@@ -130,7 +130,7 @@ fetch("posts.json", { cache: "no-store" })
     return response.json();
   })
   .then(({ posts = [] }) => {
-    const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+    const sorted = [...posts].sort((a, b) => a.date.localeCompare(b.date));
     postCount.textContent = sorted.length ? copy[language].count(sorted.length) : "";
     emptyState.hidden = sorted.length > 0;
     sorted.forEach((post, index) => postsContainer.append(renderPost(post, index)));
