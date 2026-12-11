@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Social concept and visual representations</title>
+  <desc id="desc">Disability is shown as a broad social concept connected to multiple visual and contextual representations, with wheelchair as only one representation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f7fbfc"/><stop offset="1" stop-color="#eaf3f6"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#15384b" flood-opacity=".12"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5c7d8f"/></marker>
+    <style>
+      .title{font:700 34px Arial,sans-serif;fill:#092b3d}.sub{font:400 18px Arial,sans-serif;fill:#526f7f}.label{font:700 22px Arial,sans-serif;fill:#12374a}.small{font:400 16px Arial,sans-serif;fill:#526f7f}.node{fill:#fff;stroke:#b8cbd4;stroke-width:2}.main{fill:#0d3448}.mainText{font:700 31px Arial,sans-serif;fill:#fff}.mainSub{font:400 17px Arial,sans-serif;fill:#c9e1e9}.line{fill:none;stroke:#5c7d8f;stroke-width:3;marker-end:url(#arrow)}.strong{stroke:#d56b4c;stroke-width:9;opacity:.75}.medium{stroke-width:5;opacity:.62}.weak{stroke-width:3;opacity:.5}.note{font:italic 15px Arial,sans-serif;fill:#6e7f87}
+    </style>
+  </defs>
+  <rect width="1200" height="680" rx="28" fill="url(#bg)"/>
+  <text x="64" y="66" class="title">A social concept is not a single visual object</text>
+  <text x="64" y="101" class="sub">Disability may involve bodies, technologies, environments, relationships, access, and lived experience.</text>
+
+  <rect x="64" y="210" width="290" height="220" rx="34" class="main" filter="url(#shadow)"/>
+  <text x="209" y="292" text-anchor="middle" class="mainText">DISABILITY</text>
+  <text x="209" y="329" text-anchor="middle" class="mainSub">Social concept</text>
+  <text x="209" y="370" text-anchor="middle" class="mainSub">not visually exhausted</text>
+  <text x="209" y="397" text-anchor="middle" class="mainSub">by any single object</text>
+
+  <path d="M354 292 C430 230 455 194 526 174" class="line strong"/>
+  <path d="M354 315 C440 296 462 293 526 290" class="line medium"/>
+  <path d="M354 338 C438 365 468 396 526 406" class="line weak"/>
+  <path d="M354 360 C425 431 460 496 526 522" class="line weak"/>
+
+  <g filter="url(#shadow)">
+    <rect x="526" y="124" width="275" height="98" rx="24" class="node"/>
+    <rect x="526" y="240" width="275" height="98" rx="24" class="node"/>
+    <rect x="526" y="356" width="275" height="98" rx="24" class="node"/>
+    <rect x="526" y="472" width="275" height="98" rx="24" class="node"/>
+  </g>
+  <text x="558" y="166" class="label">Wheelchair</text><text x="558" y="194" class="small">Mobility technology</text>
+  <text x="558" y="282" class="label">Other assistive tools</text><text x="558" y="310" class="small">Cane · hearing aid · prosthesis</text>
+  <text x="558" y="398" class="label">Bodies &amp; communication</text><text x="558" y="426" class="small">Visible and non-visible difference</text>
+  <text x="558" y="514" class="label">Environment &amp; relations</text><text x="558" y="542" class="small">Access · support · barriers · context</text>
+
+  <rect x="855" y="170" width="282" height="330" rx="30" fill="#fff" stroke="#d4e0e5" stroke-width="2"/>
+  <text x="893" y="220" class="label">Dominant association</text>
+  <text x="893" y="257" class="small">A model may overuse the</text><text x="893" y="283" class="small">wheelchair because it is an</text><text x="893" y="309" class="small">easy, recognizable visual cue.</text>
+  <rect x="893" y="344" width="205" height="58" rx="29" fill="#fff1ec" stroke="#d56b4c" stroke-width="2"/>
+  <text x="996" y="381" text-anchor="middle" class="label" fill="#a8442c">≠ equivalence</text>
+  <text x="893" y="444" class="small">Suppressing that association</text><text x="893" y="470" class="small">can reveal what is missing.</text>
+
+  <text x="64" y="632" class="note">Hypothetical conceptual illustration — line thickness indicates association dominance, not measured results.</text>
+</svg>

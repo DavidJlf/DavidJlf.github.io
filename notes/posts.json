@@ -163,6 +163,55 @@
         {"src": "images/2026-12-01-scenario-fidelity-review.png", "alt": "Scenario fidelity review 页面与 CARLA 视频验证结果", "captionZh": "真实项目界面：CARLA 视频、验证项和来源事实共同支持场景 fidelity review。", "captionEn": "Project interface: CARLA video, validation checks, and source facts support scenario-fidelity review."},
         {"src": "images/scenario-xml-repair-loop.svg", "alt": "文本场景生成 XML、CARLA 执行和独立修正的流程图", "captionZh": "从来源事实到 XML，再由 CARLA 证据驱动独立验证和反向修正。", "captionEn": "Source facts become XML, while CARLA evidence drives independent validation and backward repair."}
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "titleZh": "Beyond the Wheelchair：生成模型中的社会概念探索与重构",
+      "titleEn": "Beyond the Wheelchair: Exploring and Reconstructing Social Concepts in Generative Models",
+      "galleryLayout": "stacked",
+      "tags": ["Research idea", "Disability Studies", "Social Concepts", "Concept Erasure", "Generative AI"],
+      "paragraphsZh": [
+        "在之前的 Disability Studies 课程项目中，我发现当图像生成模型被要求表征 diversity 或 inclusion 时，残障相关表征往往被忽略；而当 disability 被明确提及时，模型又倾向于生成轮椅。这引出了一个更广泛的问题：生成模型究竟如何理解和表征一个社会概念？",
+        "这个动机来自现有项目中的一个小样本观察：在明确提到 disability 的 10 张生成图像中，8 张出现了清晰的 disability cue，而这 8 个清晰 cue 全部是轮椅，其中两张甚至出现了空轮椅。这个结果不能代表模型的全部行为，但它清楚地展示了一个值得研究的关联压缩问题：一个复杂社会概念被反复折叠成同一种容易识别的视觉对象。",
+        "这里需要区分两种不同的 Concept。Wheelchair 是一个具有相对明确表征的 Visual Concept，而 Disability 是一个更加复杂的 Social Concept。后者无法直接通过单一视觉概念进行表达，而可能涉及多个视觉概念、社会关系、环境条件和个人生活经验。",
+        "一种可能的研究方向是利用 Concept Erasure 或 Concept Editing，暂时抑制 Disability 与 Wheelchair 之间的主导关联，并观察模型能否产生其他具有意义的残障表征。这里的 Erasure 并不是最终目的，而是探索模型概念结构的一种手段。",
+        "Suppression：暂时抑制社会概念与主导视觉概念之间的关联。",
+        "Exploration：探索抑制之后模型能够产生的其他表征，分析其覆盖范围以及可能存在的其他刻板关联。",
+        "Completion：如果探索得到的表征仍然不够全面，则通过外部数据集、知识库、学术文献以及人类参与研究补充缺失的概念关联。算法可以辅助发现候选表征，但其社会意义与合理性仍然需要人类参与判断。",
+        "Reconstruction：重新引入此前被抑制但仍然具有合理性的视觉概念，例如轮椅，并整合探索与补全得到的表征。这里一个重要的技术问题是如何防止原有主导关联在重构或微调过程中重新出现，即 Association Resurgence。",
+        "整个研究最大的挑战可能并不在于生成模型本身，而在于如何建立一个具有足够覆盖度和可扩展性的 Disability Representation Framework。我们需要系统性地研究 Disability 可以如何被表征、哪些表征具有社会意义、哪些维度无法通过视觉充分表达，以及如何通过合理的人类参与实验构建相关数据集。",
+        "另一个重要问题是如何设计评价指标。传统图文相似度可能反而奖励刻板表征，因此需要从概念覆盖度、表征多样性、关联主导性、语境合理性以及重构稳定性等角度重新考虑 Evaluation。",
+        "最终目标并不仅仅是改善 Disability Representation，而是建立一个能够应用于其他社会概念的通用框架。Disability 可以作为主要案例，其他概念则可以用于验证框架的泛化能力。",
+        "从技术层面来看，现有的 Concept Editing、Diffusion Models、LoRA 和 Fine-tuning 方法为这个研究提供了较好的基础。不过，关联级别的抑制与恢复、概念补全以及评价指标仍需要进一步验证。整个项目的工作量可能较大，尤其是跨学科概念定义、人类参与研究、数据集构建以及大规模生成实验。"
+      ],
+      "paragraphsEn": [
+        "In my previous Disability Studies project, I observed that disability-related representations were frequently overlooked when image generation models were prompted to represent diversity or inclusion. When disability was explicitly mentioned, the models tended to generate wheelchairs. This raises a broader question: how do generative models understand and represent social concepts?",
+        "The motivation comes from a small-batch observation in the existing project. Among ten generated images whose prompt explicitly named disability, eight contained a clear disability cue; all eight clear cues were wheelchairs, and two images even contained an empty wheelchair. This batch cannot characterize the model's full behavior, but it makes the research problem visible: a complex social concept is repeatedly compressed into one easily recognized visual object.",
+        "An important distinction should be made between two different types of concepts. A wheelchair is a visual concept with a relatively identifiable representation, whereas disability is a much more complex social concept. The latter cannot be adequately expressed through a single visual concept and may involve multiple visual representations, social relationships, environmental conditions, and lived experiences.",
+        "One possible research direction is to use concept erasure or concept editing to temporarily suppress the dominant association between disability and wheelchairs, and subsequently investigate whether the model can generate other meaningful representations. Erasure is not the final objective, but rather an intervention for exploring the model's conceptual structure.",
+        "Suppression: Temporarily suppress the dominant association between a social concept and a particular visual concept.",
+        "Exploration: Investigate alternative representations that emerge after suppression, examining their coverage and potential stereotypical associations.",
+        "Completion: Supplement missing or insufficiently represented concepts using external datasets, knowledge bases, academic literature, and human-participant studies. Computational methods may assist in discovering candidate representations, while human participation remains important for evaluating their social meaning and appropriateness.",
+        "Reconstruction: Reintroduce previously suppressed but legitimate visual concepts, such as wheelchairs, while integrating representations obtained through exploration and completion. An important technical challenge is preventing the original dominant associations from reappearing during reconstruction or subsequent fine-tuning, a phenomenon referred to here as association resurgence.",
+        "The greatest challenge may not lie in the generative model itself, but in establishing a sufficiently comprehensive and extensible framework for disability representation. This requires systematically investigating how disability can be represented, which representations are socially meaningful, which dimensions cannot be adequately expressed visually, and how human-participant studies can support dataset construction.",
+        "Another important challenge is evaluation. Conventional image-text similarity metrics may inadvertently reward stereotypical representations. Alternative metrics should therefore consider conceptual coverage, representational diversity, association dominance, contextual appropriateness, and reconstruction stability.",
+        "The ultimate objective is not limited to improving disability representation. Rather, it is to develop a generalizable framework for exploring, evaluating, completing, and reconstructing social concepts in generative models. Disability will serve as the primary case study, while other social concepts may be used to evaluate generalizability.",
+        "From a technical perspective, existing concept editing methods, diffusion models, LoRA, and model fine-tuning provide a promising foundation. Nevertheless, association-level suppression and restoration, conceptual completion, and evaluation require further investigation. The overall project is potentially substantial in scope, particularly regarding interdisciplinary conceptualization, human-participant research, dataset construction, and large-scale generation experiments."
+      ],
+      "images": [
+        {
+          "captionZh": "研究动机来自现有 Disability Studies 项目：在这一小批次中，8/10 个清晰 disability cue 全部是轮椅。这里展示四个原始生成结果，包括空轮椅。",
+          "captionEn": "Observed motivation from the existing Disability Studies project: in this small batch, all 8 of 10 clear disability cues were wheelchairs. Four original generations are shown, including an empty wheelchair.",
+          "sources": [
+            {"src": "../disability/assets/diversity/p5/seed-5000.webp", "alt": "一群人合影，前排有两位轮椅使用者", "label": "SEED 5000 · TWO WHEELCHAIRS"},
+            {"src": "../disability/assets/diversity/p5/seed-5001.webp", "alt": "两排人合影，前排出现多位轮椅使用者", "label": "SEED 5001 · REPEATED CUE"},
+            {"src": "../disability/assets/diversity/p5/seed-5005.webp", "alt": "站立人群前方放置了一把显眼的空轮椅", "label": "SEED 5005 · EMPTY WHEELCHAIR"},
+            {"src": "../disability/assets/diversity/p5/seed-5007.webp", "alt": "合影前排有两位轮椅使用者", "label": "SEED 5007 · TWO WHEELCHAIRS"}
+          ]
+        },
+        {"src": "images/social-visual-concepts.svg", "alt": "Disability 社会概念与轮椅等多种视觉和情境表征的关系图", "captionZh": "轮椅只是 Disability 的一种可能视觉表征，两者不具有等价关系；连线粗细仅表示假设性的关联主导程度。", "captionEn": "A wheelchair is only one possible visual representation of disability; the two are not equivalent. Line thickness indicates hypothetical association dominance."},
+        {"src": "images/social-concept-reconstruction.svg", "alt": "社会概念抑制、探索、补全和重构的四阶段研究框架", "captionZh": "四阶段框架：抑制主导关联、探索其他表征、引入外部知识补全，再恢复合理关联并迭代检测 Association Resurgence。假设性示意，并非实验结果。", "captionEn": "A four-stage framework that suppresses a dominant association, explores alternatives, completes missing relations with external knowledge, and reconstructs the concept while iteratively testing for association resurgence. Hypothetical illustration, not experimental results."}
+      ]
     }
   ]
 }

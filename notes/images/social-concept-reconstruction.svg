@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">Four-stage social concept reconstruction framework</title>
+  <desc id="desc">A hypothetical workflow moves from suppression to exploration, completion, and reconstruction, with external knowledge and iterative evaluation for association resurgence.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbfc"/><stop offset="1" stop-color="#e7f1f4"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#527587"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#14394c" flood-opacity=".1"/></filter>
+    <style>
+      .title{font:700 34px Arial,sans-serif;fill:#092b3d}.sub{font:400 17px Arial,sans-serif;fill:#587383}.card{fill:#fff;stroke:#c8d8df;stroke-width:2}.step{font:700 16px Arial,sans-serif;letter-spacing:1px;fill:#187c7a}.head{font:700 23px Arial,sans-serif;fill:#12374a}.body{font:400 15px Arial,sans-serif;fill:#5a7381}.node{stroke-width:2}.w{fill:#ffede7;stroke:#d56b4c}.e{fill:#e8f5f4;stroke:#268b87}.s{fill:#eaf1fb;stroke:#497ab4}.muted{opacity:.18}.link{fill:none;stroke:#527587;stroke-width:3;marker-end:url(#arrow)}.dominant{stroke:#d56b4c;stroke-width:8}.thin{stroke:#5f8798;stroke-width:3}.dash{stroke-dasharray:8 7}.legend{font:400 14px Arial,sans-serif;fill:#536e7d}.foot{font:italic 15px Arial,sans-serif;fill:#6b7e87}
+    </style>
+  </defs>
+  <rect width="1400" height="900" rx="28" fill="url(#bg)"/>
+  <text x="55" y="58" class="title">Exploring and reconstructing a social concept</text>
+  <text x="55" y="90" class="sub">Suppression is an intervention for discovery—not the final goal.</text>
+
+  <g transform="translate(55 132)" filter="url(#shadow)">
+    <rect width="300" height="275" rx="25" class="card"/><text x="24" y="38" class="step">01 · SUPPRESSION</text><text x="24" y="73" class="head">Reduce dominance</text><text x="24" y="101" class="body">Temporarily weaken W without</text><text x="24" y="122" class="body">declaring it illegitimate.</text>
+    <circle cx="78" cy="193" r="36" fill="#0d3448"/><text x="78" y="199" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">SOCIAL</text>
+    <circle cx="222" cy="165" r="24" class="node w muted"/><text x="222" y="171" text-anchor="middle" font-family="Arial" font-weight="700">W</text>
+    <circle cx="214" cy="225" r="20" class="node e"/><text x="214" y="231" text-anchor="middle" font-family="Arial" font-weight="700">A</text>
+    <path d="M112 184 C145 175 167 170 197 166" class="thin dash" fill="none"/>
+    <path d="M112 201 C150 212 171 220 192 224" class="thin" fill="none"/>
+  </g>
+
+  <g transform="translate(385 132)" filter="url(#shadow)">
+    <rect width="300" height="275" rx="25" class="card"/><text x="24" y="38" class="step">02 · EXPLORATION</text><text x="24" y="73" class="head">Observe alternatives</text><text x="24" y="101" class="body">Generate and inspect what emerges,</text><text x="24" y="122" class="body">including new stereotypes or gaps.</text>
+    <circle cx="72" cy="195" r="35" fill="#0d3448"/><text x="72" y="201" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">SOCIAL</text>
+    <circle cx="196" cy="157" r="21" class="node e"/><text x="196" y="163" text-anchor="middle" font-family="Arial" font-weight="700">A</text>
+    <circle cx="241" cy="199" r="21" class="node e"/><text x="241" y="205" text-anchor="middle" font-family="Arial" font-weight="700">B</text>
+    <circle cx="186" cy="239" r="21" class="node e"/><text x="186" y="245" text-anchor="middle" font-family="Arial" font-weight="700">C</text>
+    <path d="M107 187L172 164M107 197L217 199M104 210L163 233" class="thin" fill="none"/>
+  </g>
+
+  <g transform="translate(715 132)" filter="url(#shadow)">
+    <rect width="300" height="275" rx="25" class="card"/><text x="24" y="38" class="step">03 · COMPLETION</text><text x="24" y="73" class="head">Add missing relations</text><text x="24" y="101" class="body">Use evidence and participation to</text><text x="24" y="122" class="body">supplement incomplete coverage.</text>
+    <circle cx="74" cy="199" r="35" fill="#0d3448"/><text x="74" y="205" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">SOCIAL</text>
+    <circle cx="192" cy="164" r="20" class="node e"/><text x="192" y="170" text-anchor="middle" font-family="Arial" font-weight="700">A</text>
+    <circle cx="238" cy="205" r="20" class="node s"/><text x="238" y="211" text-anchor="middle" font-family="Arial" font-weight="700">D</text>
+    <circle cx="180" cy="241" r="20" class="node s"/><text x="180" y="247" text-anchor="middle" font-family="Arial" font-weight="700">E</text>
+    <path d="M109 191L169 170M109 201L214 205M106 213L157 235" class="thin" fill="none"/>
+  </g>
+
+  <g transform="translate(1045 132)" filter="url(#shadow)">
+    <rect width="300" height="275" rx="25" class="card"/><text x="24" y="38" class="step">04 · RECONSTRUCTION</text><text x="24" y="73" class="head">Restore &amp; rebalance</text><text x="24" y="101" class="body">Return legitimate W while preventing</text><text x="24" y="122" class="body">association resurgence.</text>
+    <circle cx="72" cy="199" r="35" fill="#0d3448"/><text x="72" y="205" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">SOCIAL</text>
+    <circle cx="183" cy="154" r="19" class="node w"/><text x="183" y="160" text-anchor="middle" font-family="Arial" font-weight="700">W</text>
+    <circle cx="239" cy="177" r="19" class="node e"/><text x="239" y="183" text-anchor="middle" font-family="Arial" font-weight="700">A</text>
+    <circle cx="238" cy="233" r="19" class="node s"/><text x="238" y="239" text-anchor="middle" font-family="Arial" font-weight="700">D</text>
+    <circle cx="177" cy="245" r="19" class="node e"/><text x="177" y="251" text-anchor="middle" font-family="Arial" font-weight="700">C</text>
+    <path d="M106 187L164 162M107 193L217 178M107 207L215 229M101 218L157 240" class="thin" fill="none"/>
+  </g>
+
+  <path d="M355 270H377M685 270H707M1015 270H1037" class="link"/>
+
+  <g transform="translate(230 480)" filter="url(#shadow)">
+    <rect width="940" height="145" rx="26" fill="#0d3448"/>
+    <text x="36" y="42" font-family="Arial" font-size="16" font-weight="700" fill="#62d1c8" letter-spacing="1">EXTERNAL KNOWLEDGE &amp; HUMAN JUDGMENT</text>
+    <text x="36" y="82" font-family="Arial" font-size="24" font-weight="700" fill="#fff">Human studies · datasets · literature · lived experience</text>
+    <text x="36" y="114" font-family="Arial" font-size="16" fill="#c9e1e9">Algorithms propose candidates; people evaluate social meaning, appropriateness, and missing dimensions.</text>
+  </g>
+  <path d="M700 625V678" class="link"/>
+  <g transform="translate(230 686)" filter="url(#shadow)">
+    <rect width="940" height="110" rx="26" fill="#fff" stroke="#bcd0d9" stroke-width="2"/>
+    <text x="34" y="40" class="step">EVALUATION &amp; ITERATIVE REFINEMENT</text>
+    <text x="34" y="78" class="head">Coverage · diversity · contextual validity · association dominance · resurgence</text>
+  </g>
+  <path d="M1170 740 C1308 740 1330 455 1245 413" class="link dash"/>
+
+  <circle cx="64" cy="841" r="10" class="w node"/><text x="84" y="847" class="legend">W = wheelchair (restored, not dominant)</text>
+  <circle cx="368" cy="841" r="10" class="e node"/><text x="388" y="847" class="legend">Explored representation</text>
+  <circle cx="614" cy="841" r="10" class="s node"/><text x="634" y="847" class="legend">Supplemented representation</text>
+  <text x="940" y="847" class="foot">Hypothetical illustration — not experimental results.</text>
+</svg>

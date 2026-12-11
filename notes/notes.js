@@ -82,6 +82,29 @@ const renderPost = (post, index) => {
     gallery.className = "gallery";
     if (post.galleryLayout === "stacked") gallery.classList.add("gallery-stacked");
     post.images.forEach((image) => {
+      if (image.sources?.length) {
+        const group = document.createElement("figure");
+        group.className = "evidence-group";
+        const grid = document.createElement("div");
+        grid.className = "evidence-grid";
+        image.sources.forEach((source) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "evidence-item";
+          const img = document.createElement("img");
+          img.src = source.src;
+          img.alt = source.alt || "";
+          img.loading = "lazy";
+          const label = createText("span", "evidence-label", source.label || "");
+          button.append(img, label);
+          button.addEventListener("click", () => openImage({ ...source, captionZh: image.captionZh, captionEn: image.captionEn }));
+          grid.append(button);
+        });
+        const caption = createText("figcaption", "evidence-caption", image[language === "en" ? "captionEn" : "captionZh"] || "");
+        group.append(grid, caption);
+        gallery.append(group);
+        return;
+      }
       const button = document.createElement("button");
       button.type = "button";
       button.className = "gallery-button";
