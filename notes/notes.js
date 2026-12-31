@@ -28,7 +28,7 @@ const copy = {
     emptyTitle: "The first idea will appear here.",
     emptyBody: "Send me text or images and ask me to add them to the notes.",
     close: "Close",
-    count: (value) => `${value} notes`,
+    count: (value) => `${value} ${value === 1 ? "note" : "notes"}`,
     image: "View image",
     loadError: "The notes could not be loaded.",
   },
@@ -54,6 +54,14 @@ const openImage = (image) => {
   imageDialog.showModal();
 };
 
+function topicButton(tag, label = tag) {
+  const button = createText("button", "post-tag", label);
+  button.type = "button";
+  button.dataset.topic = tag;
+  button.setAttribute("aria-controls", "posts");
+  return button;
+}
+
 const renderPost = (post, index) => {
   const article = document.createElement("article");
   article.className = "post";
@@ -65,7 +73,7 @@ const renderPost = (post, index) => {
   if (post.tags?.length) {
     const tags = document.createElement("div");
     tags.className = "post-tags";
-    post.tags.forEach((tag) => tags.append(createText("span", "post-tag", tag)));
+    post.tags.forEach((tag) => tags.append(topicButton(tag)));
     meta.append(tags);
   }
 
@@ -135,9 +143,54 @@ fetch("posts.json", { cache: "no-store" })
   })
   .then(({ posts = [] }) => {
     const sorted = [...posts].sort((a, b) => a.date.localeCompare(b.date));
-    postCount.textContent = sorted.length ? copy[language].count(sorted.length) : "";
     emptyState.hidden = sorted.length > 0;
     sorted.forEach((post, index) => postsContainer.append(renderPost(post, index)));
+    if (!sorted.length) return;
+    const bar = document.querySelector("#topics");
+    bar.setAttribute("aria-label", language === "en" ? "Filter by topic" : "按主题筛选");
+    const tags = [...new Set(sorted.flatMap(post => post.tags || []))];
+    const matches = (post, tag) => !tag || post.tags?.includes(tag);
+    const buttons = new Map();
+    for (const tag of ["", ...tags]) {
+      const label = tag || (language === "en" ? "All" : "全部");
+      const button = topicButton(tag, label + " · " + sorted.filter(p => matches(p, tag)).length);
+      buttons.set(tag, button);
+      bar.append(button);
+    }
+    function filter() {
+      const requested = new URL(location.href).searchParams.get("tag");
+      const tag = buttons.has(requested) ? requested : "";
+      let count = 0;
+      sorted.forEach((post, i) => {
+        const visible = matches(post, tag);
+        postsContainer.children[i].hidden = !visible;
+        if (visible) count++;
+      });
+      postCount.textContent = copy[language].count(count);
+      document.querySelectorAll("[data-topic]").forEach(button =>
+        button.setAttribute("aria-pressed", String(button.dataset.topic === tag)));
+      for (const lang of ["zh", "en"]) {
+        const params = new URLSearchParams({ lang });
+        if (tag) params.set("tag", tag);
+        document.querySelector("#lang-" + lang).href = "?" + params;
+      }
+      return buttons.get(tag);
+    }
+    function select(event) {
+      const button = event.target.closest("[data-topic]");
+      if (!button) return;
+      const url = new URL(location.href);
+      const tag = button.dataset.topic;
+      if (tag) url.searchParams.set("tag", tag);
+      else url.searchParams.delete("tag");
+      if (url.href !== location.href) history.pushState(null, "", url);
+      filter().focus({ preventScroll: true });
+      bar.scrollIntoView({ block: "start" });
+    }
+    bar.addEventListener("click", select);
+    postsContainer.addEventListener("click", select);
+    window.addEventListener("popstate", filter);
+    filter();
   })
   .catch(() => {
     emptyState.hidden = false;
