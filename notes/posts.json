@@ -225,16 +225,16 @@
         "Langevin sampling"
       ],
       "paragraphsZh": [
-        "不同分类器可能依赖相同的 non-robust features。例如，一种局部纹理即使对微小扰动很敏感，也可能被多个分类器用来识别同一类别。改变这处纹理就可能同时影响多个模型的预测，使攻击具有跨模型迁移性。",
+        "Madry 团队的 Ilyas et al.（2019，《Not Bugs, They Are Features》）按特征在给定扰动范围内能否保持对标签的预测能力，区分 robust 和 non-robust features。文中对攻击迁移的一种解释是，不同分类器可能依赖相同的 non-robust features。例如，一种局部纹理即使对微小扰动很敏感，也可能被多个分类器用来识别同一类别。改变这处纹理就可能同时影响多个模型的预测，使攻击具有跨模型迁移性。",
         "Robust features 的共享性可能与它们所保留的语义信息有关。如果从一个分类器的 robust representation 中能够重建出物体的轮廓和局部结构，这些信息也可能被其他分类器用于识别同一物体。相比局部纹理，这类共享的语义特征可能更难干扰，但一旦攻击能够改变模型对这些特征的判断，生成的对抗样本就可能迁移到更多未参与攻击的模型上。",
         "Adversarial Training（AT）可能改变多个分类器共同依赖的特征。对各个白盒分类器分别进行不同强度的 AT，再由它们共同构建 ensemble adversarial distribution，可以研究共享特征的变化如何影响定向攻击的迁移性。",
-        "这个联合分布也可以用于生成 AT 的训练样本。通过 Langevin sampling 从多个模型共有的薄弱区域采样，有可能让分类器在训练时接触到更多样的扰动，从而提高对未知攻击的鲁棒性。"
+        "Tramèr et al.（2018）在 Ensemble Adversarial Training 中也利用多个模型生成的对抗样本来训练分类器。区别在于，他们用其他预训练模型分别生成样本，这里则由多个模型共同定义一个对抗分布。通过 Langevin sampling 从多个模型共有的薄弱区域采样，有可能让分类器在训练时接触到更多样的扰动，从而提高对未知攻击的鲁棒性。"
       ],
       "paragraphsEn": [
-        "Different classifiers may rely on the same non-robust features. A local texture, for example, may be sensitive to small perturbations yet help several classifiers recognize the same class. Changing that texture could affect their predictions in similar ways, allowing an attack to transfer.",
+        "In “Not Bugs, They Are Features,” Ilyas et al. (2019) from Madry’s group distinguish robust from non-robust features by whether they retain predictive value under the allowed perturbations. They suggest that attacks may transfer because different classifiers rely on the same non-robust features. A local texture, for example, may be sensitive to small perturbations yet help several classifiers recognize the same class. Changing that texture could affect their predictions in similar ways, allowing an attack to transfer.",
         "Models may also share robust features because of the semantic information these features retain. If an object’s outline and parts can be reconstructed from one classifier’s robust representation, other classifiers may use those same cues to recognize the object. These shared semantic features may be harder to disrupt than local textures, but attacks that do disrupt them could transfer to a wider range of unseen models.",
         "Adversarial training (AT) may change which features classifiers rely on in common. Training individual white-box classifiers at different AT strengths and using them to define a joint adversarial distribution could reveal how changes in shared features affect targeted transferability.",
-        "The same distribution could supply training examples for AT. Langevin sampling across regions where several models are vulnerable could expose a classifier to a wider range of perturbations during training and improve its robustness to unseen attacks."
+        "Tramèr et al. (2018) take a related approach in Ensemble Adversarial Training. They use examples generated separately by other pretrained models, whereas the idea here is to sample from a single distribution defined jointly by several models. Langevin sampling across regions where several models are vulnerable could expose a classifier to a wider range of perturbations during training and improve its robustness to unseen attacks."
       ]
     }
   ]
