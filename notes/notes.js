@@ -74,7 +74,11 @@ const renderPost = (post, index) => {
   const body = document.createElement("div");
   body.className = "post-body";
   const paragraphs = language === "en" ? post.paragraphsEn : (post.paragraphsZh || post.paragraphs);
-  (paragraphs || []).forEach((paragraph) => body.append(createText("p", "", paragraph)));
+  (paragraphs || []).forEach((paragraph) => {
+    body.append(paragraph.heading
+      ? createText("h4", "", paragraph.heading)
+      : createText("p", "", paragraph));
+  });
   article.append(body);
 
   if (post.images?.length) {
