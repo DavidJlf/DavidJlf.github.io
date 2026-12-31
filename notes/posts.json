@@ -215,25 +215,24 @@
     },
     {
       "date": "2026-12-31",
-      "titleZh": "攻击为什么能跨模型迁移？关于共享特征的两个假设",
-      "titleEn": "Why Do Attacks Transfer? Two Hypotheses About Shared Features",
+      "titleZh": "对抗训练与 Ensemble Attack 中的特征共享和迁移性",
+      "titleEn": "Shared Features and Transferability in Adversarial Training and Ensemble Attacks",
       "tags": [
         "Research idea",
-        "Shared features",
+        "Adversarial training",
+        "Ensemble attack",
         "Transferability",
-        "Adversarial training"
+        "Langevin sampling"
       ],
       "paragraphsZh": [
-        "一个对抗样本能同时误导多个分类器，是因为它们依赖相同的细微线索，还是因为它们对图像语义的理解相似？我觉得这两种解释可以同时成立。",
-        "假设一：非鲁棒特征也能被多个模型共享。一个特征容易受微小扰动影响，并不意味着只有某个分类器会用它。如果不同分类器都靠同一种纹理来判断类别，那么改变这处纹理，就可能让它们一起判断出错。",
-        "假设二：鲁棒特征可能通过语义实现共享。我想到的一个线索是，有些鲁棒表征可以用来重建图像中可辨认的物体结构。这让我猜想，不同模型可能都在利用这些与语义密切相关的特征。它们更难被扰动，但如果一个对抗样本能改变模型对这类共有特征的判断，它或许也更容易迁移到未参与攻击的模型上。",
-        "这也让我想从两个方向看对抗训练：先做对抗训练，会改变集成模型共同依赖的哪些特征？反过来，用能同时误导多个模型的样本做训练，能否让模型更好地应对没见过的攻击？"
+        "一个 non-robust feature 在某个分类器上有用，在另一个分类器上也可能同样有用。这里的 non-robust 指的是特征对扰动比较敏感，并不意味着这个特征只被某一个模型使用。如果多个分类器都依赖相同的 non-robust features，那么针对这些特征生成的对抗样本就有可能在模型之间迁移。",
+        "Robust features 也可能具有很强的共享性。从图像生成的角度看，如果利用一个分类器的 robust representation 就能重建出可辨认的物体，那么它保留的形状、结构等语义信息，很可能也是其他分类器识别这个物体时会用到的。虽然这类特征更难被攻击，但如果能够干扰多个模型共同依赖的语义特征，得到的 adversarial example 可能会有更强的跨模型迁移性。",
+        "沿着这个思路，可以先对多个分类器分别做 Adversarial Training（AT），研究 AT 如何改变它们对这两类共享特征的依赖，以及这种变化如何影响 ensemble adversarial distribution 和样本的迁移性。反过来，也可以通过 Langevin sampling 从这个联合分布中获取对抗样本，再用它们做 AT，研究针对多个模型共有弱点的训练能否提高模型对未知攻击的鲁棒性。"
       ],
       "paragraphsEn": [
-        "When one adversarial example fools several classifiers, do they rely on the same subtle cues, or do they interpret the image in similar ways? I think both explanations could hold.",
-        "Hypothesis 1: Models can share non-robust features. A feature can be sensitive to small perturbations without being specific to one classifier. If several classifiers rely on the same texture to recognize a class, a small change to that texture could mislead them all.",
-        "Hypothesis 2: Models may share robust features because those features capture similar semantics. One clue is that some robust representations can be used to reconstruct recognizable object structure. I suspect different models may rely on similar structural cues. These cues may be harder to disrupt, but an example that changes how models interpret them might transfer particularly well to models the attack never used.",
-        "This leaves me with two questions about adversarial training. How does it change which features the models in an ensemble rely on together? Conversely, could training on examples that fool several models help a classifier withstand unfamiliar attacks?"
+        "A non-robust feature that helps one classifier recognize an object may be just as useful to another. Non-robustness describes how sensitive a feature is to perturbations, not how many models use it. When several classifiers rely on the same non-robust features, adversarial examples that disrupt those features may transfer across models.",
+        "Robust features may also be widely shared. One way to think about this is through image generation. If we can reconstruct a recognizable object from one classifier’s robust representation, the shape and structure it retains may also help other classifiers recognize that object. These semantic features may be harder to disrupt, but an adversarial example that interferes with them could transfer particularly well to unseen models.",
+        "One direction is to adversarially train several classifiers separately and study how adversarial training (AT) changes their reliance on both kinds of shared features. These changes may affect the ensemble adversarial distribution and the transferability of samples drawn from it. In the reverse direction, we could use Langevin sampling to draw examples from this joint distribution for AT and study whether training on shared vulnerabilities improves robustness to unseen attacks."
       ]
     }
   ]
