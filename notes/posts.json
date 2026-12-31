@@ -4,7 +4,7 @@
       "date": "2026-12-01",
       "titleZh": "什么才算 adversarial feature？",
       "titleEn": "What Should Count as an Adversarial Feature?",
-      "tags": ["Diffusion", "Carrier"],
+      "tags": ["Diffusion", "Carrier", "Adversarial Attack"],
       "paragraphsZh": [
         "一个常见的 measure 是直接取模型倒数第二层的表示，并把它当作 feature。这个定义在操作上可以使用，但不一定符合我们从视觉和语义上理解 feature 的方式。模型内部的某一层表示，并不会自动等价于一个人能够识别、定位并解释的 adversarial feature。",
         "带有 target 信息的视觉线索、与攻击结果相关的模型表示，以及真正对攻击起因果作用的 adversarial feature，并不是同一个概念。红十字或红白纹路显然包含很强的 target-related information；但只凭倒数第二层的 embedding，我们仍然很难说明哪一部分证据是 adversarial 的、它何时形成，以及它通过什么路径影响最终结果。",
@@ -31,7 +31,7 @@
       "date": "2026-12-01",
       "titleZh": "用少步蒸馏生成模型构造自然对抗样本",
       "titleEn": "Natural Adversarial Examples with Distilled Few-Step Generative Models",
-      "tags": ["Diffusion", "Transferability"],
+      "tags": ["Diffusion", "Transferability", "Adversarial Attack"],
       "paragraphsZh": [
         "利用蒸馏后的少步生成模型，例如 SDXL-Lightning 和 FLUX-schnell，生成具有自然外观的对抗样本。相比完整扩散模型，这类模型只需少量去噪步骤，可能显著降低攻击计算成本，并使实时生成与大规模实验更可行。",
         "核心问题是，蒸馏不仅压缩了采样步骤，也可能改变模型的梯度场和去噪动力学。为完整扩散模型设计的对抗引导不一定能够直接迁移到少步模型；更短、更强的更新可能更容易破坏语义一致性、局部纹理或整体自然度。不过，这一点仍是待验证的研究假设，而不是已经成立的结论。",
@@ -49,7 +49,7 @@
       "date": "2026-12-01",
       "titleZh": "双 LoRA 组合能否在没有显式对抗梯度时形成攻击？",
       "titleEn": "Can Dual-LoRA Composition Produce an Attack without Explicit Adversarial Gradients?",
-      "tags": ["LoRA", "Carrier"],
+      "tags": ["LoRA", "Carrier", "Adversarial Attack"],
       "paragraphsZh": [
         "这个想法与 Rethinking Inter-LoRA Orthogonality 讨论的是相关但不同的问题。那项工作研究 LoRA 之间的合并与冲突；这里想做的是先把一个 global subject LoRA 加到图像 A 上，再逐渐加入第二个 global target LoRA，例如从 dog LoRA 逐步增加 ambulance LoRA。",
         "核心难点不是简单地把两个 LoRA 相加，而是如何控制第二个 LoRA 的信息逐渐进入图像。LoRA 往往会寻找能够保持或表达其主体的位置，但当前场景中未必存在适合 ambulance 信息落下来的主体或区域。于是问题变成：这些新增特征到底由谁承载？",
@@ -67,7 +67,7 @@
       "titleZh": "多阶段 Concept-Based Attack",
       "titleEn": "A Multi-Stage Concept-Based Attack",
       "galleryLayout": "stacked",
-      "tags": ["Concept-Based", "Transferability"],
+      "tags": ["Concept-Based", "Transferability", "Adversarial Attack"],
       "paragraphsZh": [
         "如果直接把金毛推向 ambulance，语义跨度太大，图像容易不自然；在 adversarial strength 较低时，target evidence 也可能不足，导致 ASR 上不去。",
         "多阶段方法可以寻找一条更平滑的概念路径，例如金毛 → 泰迪犬 → 泰迪熊 → 毛绒玩偶 → 带红白或应急元素的物体 → ambulance。中间概念不一定固定，关键是逐步缩小相邻阶段的语义距离，并比较它与直接金毛 → ambulance 路径在自然度、主体保持和 ASR 上的差异。",
@@ -87,7 +87,7 @@
       "date": "2026-12-01",
       "titleZh": "从纵向路径到多峰采样的通用迁移攻击",
       "titleEn": "Toward Transferable Attacks through Longitudinal Paths and Multimodal Sampling",
-      "tags": ["Transferability", "Sampling"],
+      "tags": ["Transferability", "Sampling", "Adversarial Attack"],
       "paragraphsZh": [
         "目标是寻找一种不只对单个 victim model 有效、而能跨架构迁移的通用攻击。不同 victim model 可以对应不同的有效分布区域；真正可迁移的样本可能位于这些分布的重叠或连接区域。",
         "除了沿 longitudinal 路径移动，还可以从多个峰或多个 mode 进行采样，而不是只沿一条局部梯度路径前进。多个采样峰可能覆盖不同模型共享的 target evidence，再从中选择同时接近多个 victim distribution 的候选。",
@@ -107,7 +107,7 @@
       "date": "2026-12-01",
       "titleZh": "利用背景—主体绑定隐藏 Target Evidence",
       "titleEn": "Hiding Target Evidence through Background–Subject Associations",
-      "tags": ["Carrier", "Concept-Based"],
+      "tags": ["Carrier", "Concept-Based", "Adversarial Attack"],
       "paragraphsZh": [
         "金毛与草地在训练分布中可能具有很强的共现关系，而金毛与雪地的绑定较弱。这个差异提示：背景并不是中性的装饰，它可能参与模型对主体的识别，也可能决定一个外来概念能否自然地被藏进场景。",
         "一个研究方向是把 carrot 等 target evidence 融入与主体高度相关的背景中，再与低相关或反事实背景比较。例如，在草地和雪地中分别放入相同强度、相同位置的 carrot 证据，观察攻击成功率、主体保持和视觉自然度是否不同。如果效果只在训练相关背景中增强，那么模型可能利用了主体—背景的统计绑定，而不只是识别局部 carrot 纹理。",
@@ -126,7 +126,7 @@
       "date": "2026-12-01",
       "titleZh": "Concept-Based 自动驾驶场景变化与安全边界",
       "titleEn": "Concept-Based Driving-Scenario Variation and Safety Boundaries",
-      "tags": ["Autonomous Driving", "Concept-Based"],
+      "tags": ["Autonomous Driving", "Concept-Based", "Adversarial Attack"],
       "paragraphsZh": [
         "一辆自动驾驶汽车驶入隧道，并在前方遇到一辆静止车辆。强烈的隧道出口眩光可能让视觉系统更晚发现障碍物，导致车辆无法及时停车；当光照减弱时，系统可能重新看见前车并成功制动。",
         "Concept-Based Adversarial Search 可以固定隧道、前方静止车辆和必须制动这一安全关键事件，只改变具有明确语义的 variation：光照强度、黑暗、雨雪、湿路面、周围物体，以及车辆的位置、运动和交互。语言模型可修改结构化场景参数，generative world model 可生成相应的动态视觉环境。",
@@ -150,7 +150,7 @@
       "date": "2026-12-01",
       "titleZh": "从文本场景到 CARLA：独立验证与 XML 反向修正",
       "titleEn": "From Text Scenarios to CARLA: Independent Validation and XML Repair",
-      "tags": ["Autonomous Driving"],
+      "tags": ["Autonomous Driving", "Adversarial Attack"],
       "paragraphsZh": [
         "这个自动驾驶项目把事故报告或驾驶描述转写成可执行的 simulator 场景，包括道路、参与车辆、轨迹和事件对应的 OpenDRIVE/OpenSCENARIO XML。生成 agent 有时能写出结构合法且行为正确的 XML，但也可能出现位置、角度、轨迹或事件顺序的偏差。",
         "因此，需要一个与生成过程相对独立的验证环节：把 XML 放入 CARLA 执行，再结合轨迹、视频证据和原始文本检查场景 fidelity。验证结果不只给出 Supported、Contradicted 或 Unverifiable，还应定位冲突来自事实抽取、XML 参数还是控制器行为，并反向修正场景后重新运行。核心是让“XML 能执行”进一步变成“模拟结果忠实于来源证据”。"
@@ -169,7 +169,7 @@
       "titleZh": "Beyond the Wheelchair：生成模型中的社会概念探索与重构",
       "titleEn": "Beyond the Wheelchair: Exploring and Reconstructing Social Concepts in Generative Models",
       "galleryLayout": "stacked",
-      "tags": ["Diffusion", "LoRA", "Social Concepts"],
+      "tags": ["Diffusion", "LoRA", "Social Concepts", "Adversarial Attack"],
       "paragraphsZh": [
         "在之前的 Disability Studies 课程项目中，我发现当图像生成模型被要求表征 diversity 或 inclusion 时，残障相关表征往往被忽略；而当 disability 被明确提及时，模型又倾向于生成轮椅。这引出了一个更广泛的问题：生成模型究竟如何理解和表征一个社会概念？",
         "这个动机来自现有项目中的一个小样本观察：在明确提到 disability 的 10 张生成图像中，8 张出现了清晰的 disability cue，而这 8 个清晰 cue 全部是轮椅，其中两张甚至出现了空轮椅。这个结果不能代表模型的全部行为，但它清楚地展示了一个值得研究的关联压缩问题：一个复杂社会概念被反复折叠成同一种容易识别的视觉对象。",
@@ -217,7 +217,7 @@
       "date": "2026-12-31",
       "titleZh": "对抗训练与集成攻击：跨模型迁移与鲁棒性泛化",
       "titleEn": "Adversarial Training and Ensemble Attacks: Transferability and Robustness Generalization",
-      "tags": ["Transferability", "Sampling", "Adversarial Training"],
+      "tags": ["Transferability", "Sampling", "Adversarial Training", "Adversarial Attack"],
       "paragraphsZh": [
         {
           "heading": "方法一：AT → Ensemble Attack｜提高攻击迁移性"
