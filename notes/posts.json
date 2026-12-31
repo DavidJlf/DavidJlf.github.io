@@ -215,22 +215,25 @@
     },
     {
       "date": "2026-12-31",
-      "titleZh": "对抗训练与集成对抗分布：从攻击迁移到防御泛化",
-      "titleEn": "Adversarial Training and Ensemble Distributions: From Attack Transfer to Robustness",
-      "tags": ["Research idea", "Adversarial training", "Ensemble attacks", "Langevin sampling"],
+      "titleZh": "攻击为什么能跨模型迁移？关于共享特征的两个假设",
+      "titleEn": "Why Do Attacks Transfer? Two Hypotheses About Shared Features",
+      "tags": [
+        "Research idea",
+        "Shared features",
+        "Transferability",
+        "Adversarial training"
+      ],
       "paragraphsZh": [
-        "如果多个分类器都容易被同一批样本误导，这些样本是否也更值得用来训练模型？我想从两个方向研究这个问题。",
-        "① 先训练，再攻击。受 Springer 等人（2021）关于模型鲁棒性与定向迁移的研究启发，我想对多个白盒分类器分别做对抗训练（AT），再用它们共同定义对抗样本的分布。适度的 AT 或许能让模型更多地依赖共有特征，但训练过强也可能减少它们与普通模型的特征重叠。我想知道，采样温度会怎样影响这种关系。",
-        "在 MNIST 初步实验中，将普通集成换成经过 AT 的集成后，确定性优化的黑盒定向攻击成功率从 9.24% 升至 12.48%，低温 Langevin 采样从 10.23% 升至 13.63%，高温采样从 12.63% 升至 18.12%。不过，扰动的均方根（RMS）也增大了。下一步要在相同扰动水平下比较，才能判断迁移优势还剩多少。",
-        "② 先攻击，再训练。Tramèr 等人（2018）的集成对抗训练引入了来自其他预训练模型的对抗样本。我想改变样本的生成方式：与其让各个模型分别生成样本再混合，不如从它们共同定义的分布中采样，让训练覆盖多个模型共有的薄弱区域。相比只用确定性优化找到的样本，Langevin 采样带来的多样性能否帮助模型抵御训练时没见过的攻击？",
-        "低温采样在部分黑盒防御测试中表现较好，但扩大实验规模后，定向攻击下的优势未达到统计显著性，白盒防御也仍有不足。一个值得追问的问题是：能让攻击跨模型迁移的特征，和能让防御泛化的特征，究竟有多少重叠？"
+        "一个对抗样本能同时误导多个分类器，是因为它们依赖相同的细微线索，还是因为它们对图像语义的理解相似？我觉得这两种解释可以同时成立。",
+        "假设一：非鲁棒特征也能被多个模型共享。一个特征容易受微小扰动影响，并不意味着只有某个分类器会用它。如果不同分类器都靠同一种纹理来判断类别，那么改变这处纹理，就可能让它们一起判断出错。",
+        "假设二：鲁棒特征可能通过语义实现共享。我想到的一个线索是，有些鲁棒表征可以用来重建图像中可辨认的物体结构。这让我猜想，不同模型可能都在利用这些与语义密切相关的特征。它们更难被扰动，但如果一个对抗样本能改变模型对这类共有特征的判断，它或许也更容易迁移到未参与攻击的模型上。",
+        "这也让我想从两个方向看对抗训练：先做对抗训练，会改变集成模型共同依赖的哪些特征？反过来，用能同时误导多个模型的样本做训练，能否让模型更好地应对没见过的攻击？"
       ],
       "paragraphsEn": [
-        "If the same examples fool several classifiers, are they also more valuable for training? I want to study this question in both directions.",
-        "① Train first, then attack. Inspired by the study of robustness and targeted transfer by Springer et al. (2021), I would adversarially train several white-box classifiers separately, then use them together to define a distribution over adversarial examples. Moderate adversarial training (AT) might favor shared features, while stronger AT could reduce feature overlap with standard models. How does sampling temperature interact with AT strength?",
-        "In a preliminary MNIST experiment, switching from a standard ensemble to an adversarially trained one raised the targeted black-box attack success rate from 9.24% to 12.48% with deterministic optimization, from 10.23% to 13.63% with low-temperature Langevin sampling, and from 12.63% to 18.12% at high temperature. Root-mean-square perturbation also increased. How much of the transfer gain remains at matched perturbation levels?",
-        "② Attack first, then train. Tramèr et al. (2018) trained models with adversarial examples from other pretrained classifiers. I want to change how those examples are generated. Instead of pooling examples generated separately by each classifier, I would sample from the distribution they define jointly to explore shared vulnerabilities. Could the diversity of Langevin samples help a model resist unseen attacks better than training on examples found by deterministic optimization alone?",
-        "Low-temperature sampling showed promise in some black-box defense tests, but its advantage against targeted attacks was not statistically significant in the larger experiment. White-box robustness also remained limited. How much overlap is there between the features that help attacks transfer and those that help defenses generalize?"
+        "When one adversarial example fools several classifiers, do they rely on the same subtle cues, or do they interpret the image in similar ways? I think both explanations could hold.",
+        "Hypothesis 1: Models can share non-robust features. A feature can be sensitive to small perturbations without being specific to one classifier. If several classifiers rely on the same texture to recognize a class, a small change to that texture could mislead them all.",
+        "Hypothesis 2: Models may share robust features because those features capture similar semantics. One clue is that some robust representations can be used to reconstruct recognizable object structure. I suspect different models may rely on similar structural cues. These cues may be harder to disrupt, but an example that changes how models interpret them might transfer particularly well to models the attack never used.",
+        "This leaves me with two questions about adversarial training. How does it change which features the models in an ensemble rely on together? Conversely, could training on examples that fool several models help a classifier withstand unfamiliar attacks?"
       ]
     }
   ]
