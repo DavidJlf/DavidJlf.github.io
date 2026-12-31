@@ -380,6 +380,11 @@ h3 { font-size: 24px; }
   font-weight: 600;
 }
 
+.tag-row .attack-tag {
+  background: #17496b;
+  color: #fff;
+}
+
 .section-tinted { background: var(--cream); }
 
 .publication-list { border-top: 1px solid var(--line); }
