@@ -148,7 +148,7 @@ fetch("posts.json", { cache: "no-store" })
     if (!sorted.length) return;
     const bar = document.querySelector("#topics");
     bar.setAttribute("aria-label", language === "en" ? "Filter by topic" : "按主题筛选");
-    const topicOrder = ["Autonomous Driving","Social Concepts","Language Models","Robustness","Adversarial Attack","Concept Learning","Concept Understanding","Evaluation","Transferability","AI Agents","Diffusion","Sampling","Adversarial Training","Unlearning","Concept-Based","Concept Erasure","Carrier","LoRA","SNNs","CARLA"];
+    const topicOrder = ["Autonomous Driving", "Adversarial Attack", "Transferability", "AI Agents", "Diffusion", "Adversarial Training", "Concept-Based", "Unlearning", "Concept Erasure", "Carrier", "LoRA"];
     const available = new Set(sorted.flatMap(post => post.tags || []));
     const tags = [...topicOrder.filter(tag => available.has(tag)),
       ...[...available].filter(tag => !topicOrder.includes(tag))];

@@ -87,7 +87,7 @@
       "date": "2026-12-01",
       "titleZh": "从纵向路径到多峰采样的通用迁移攻击",
       "titleEn": "Toward Transferable Attacks through Longitudinal Paths and Multimodal Sampling",
-      "tags": ["Adversarial Attack", "Transferability", "Sampling"],
+      "tags": ["Adversarial Attack", "Transferability"],
       "paragraphsZh": [
         "目标是寻找一种不只对单个 victim model 有效、而能跨架构迁移的通用攻击。不同 victim model 可以对应不同的有效分布区域；真正可迁移的样本可能位于这些分布的重叠或连接区域。",
         "除了沿 longitudinal 路径移动，还可以从多个峰或多个 mode 进行采样，而不是只沿一条局部梯度路径前进。多个采样峰可能覆盖不同模型共享的 target evidence，再从中选择同时接近多个 victim distribution 的候选。",
@@ -150,7 +150,7 @@
       "date": "2026-12-01",
       "titleZh": "从文本场景到 CARLA：独立验证与 XML 反向修正",
       "titleEn": "From Text Scenarios to CARLA: Independent Validation and XML Repair",
-      "tags": ["Autonomous Driving", "Evaluation", "AI Agents", "CARLA"],
+      "tags": ["Autonomous Driving", "AI Agents"],
       "paragraphsZh": [
         "这个自动驾驶项目把事故报告或驾驶描述转写成可执行的 simulator 场景，包括道路、参与车辆、轨迹和事件对应的 OpenDRIVE/OpenSCENARIO XML。生成 agent 有时能写出结构合法且行为正确的 XML，但也可能出现位置、角度、轨迹或事件顺序的偏差。",
         "因此，需要一个与生成过程相对独立的验证环节：把 XML 放入 CARLA 执行，再结合轨迹、视频证据和原始文本检查场景 fidelity。验证结果不只给出 Supported、Contradicted 或 Unverifiable，还应定位冲突来自事实抽取、XML 参数还是控制器行为，并反向修正场景后重新运行。核心是让“XML 能执行”进一步变成“模拟结果忠实于来源证据”。"
@@ -169,7 +169,7 @@
       "titleZh": "Beyond the Wheelchair：生成模型中的社会概念探索与重构",
       "titleEn": "Beyond the Wheelchair: Exploring and Reconstructing Social Concepts in Generative Models",
       "galleryLayout": "stacked",
-      "tags": ["Social Concepts", "Concept Learning", "Concept Understanding", "Evaluation", "Diffusion", "Unlearning", "Concept Erasure", "LoRA"],
+      "tags": ["Concept-Based", "Unlearning", "Concept Erasure"],
       "paragraphsZh": [
         "在之前的 Disability Studies 课程项目中，我发现当图像生成模型被要求表征 diversity 或 inclusion 时，残障相关表征往往被忽略；而当 disability 被明确提及时，模型又倾向于生成轮椅。这引出了一个更广泛的问题：生成模型究竟如何理解和表征一个社会概念？",
         "这个动机来自现有项目中的一个小样本观察：在明确提到 disability 的 10 张生成图像中，8 张出现了清晰的 disability cue，而这 8 个清晰 cue 全部是轮椅，其中两张甚至出现了空轮椅。这个结果不能代表模型的全部行为，但它清楚地展示了一个值得研究的关联压缩问题：一个复杂社会概念被反复折叠成同一种容易识别的视觉对象。",
@@ -217,7 +217,7 @@
       "date": "2026-12-31",
       "titleZh": "对抗训练与集成攻击：跨模型迁移与鲁棒性泛化",
       "titleEn": "Adversarial Training and Ensemble Attacks: Transferability and Robustness Generalization",
-      "tags": ["Adversarial Attack", "Transferability", "Sampling", "Adversarial Training"],
+      "tags": ["Adversarial Attack", "Transferability", "Adversarial Training"],
       "paragraphsZh": [
         {
           "heading": "方法一：AT → Ensemble Attack｜提高攻击迁移性"
