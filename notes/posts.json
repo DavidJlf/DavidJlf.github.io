@@ -212,6 +212,26 @@
         {"src": "images/social-visual-concepts.svg", "alt": "Disability 社会概念与轮椅等多种视觉和情境表征的关系图", "captionZh": "轮椅只是 Disability 的一种可能视觉表征，两者不具有等价关系；连线粗细仅表示假设性的关联主导程度。", "captionEn": "A wheelchair is only one possible visual representation of disability; the two are not equivalent. Line thickness indicates hypothetical association dominance."},
         {"src": "images/social-concept-reconstruction.svg", "alt": "社会概念抑制、探索、补全和重构的四阶段研究框架", "captionZh": "四阶段框架：抑制主导关联、探索其他表征、引入外部知识补全，再恢复合理关联并迭代检测 Association Resurgence。假设性示意，并非实验结果。", "captionEn": "A four-stage framework that suppresses a dominant association, explores alternatives, completes missing relations with external knowledge, and reconstructs the concept while iteratively testing for association resurgence. Hypothetical illustration, not experimental results."}
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "titleZh": "对抗训练与集成对抗分布：从攻击迁移到防御泛化",
+      "titleEn": "Adversarial Training and Ensemble Distributions: From Attack Transfer to Robustness",
+      "tags": ["Research idea", "Adversarial training", "Ensemble attacks", "Langevin sampling"],
+      "paragraphsZh": [
+        "如果多个分类器都容易被同一批样本误导，这些样本是否也更值得用来训练模型？我想从两个方向研究这个问题。",
+        "① 先训练，再攻击。对多个白盒分类器分别做对抗训练（AT），再用它们共同定义对抗样本的分布。适度的 AT 或许能让模型更多地依赖共有特征，但训练过强也可能减少它们与普通模型的特征重叠。我想知道，采样温度会怎样影响这种关系。",
+        "在 MNIST 初步实验中，将普通集成换成经过 AT 的集成后，确定性优化的黑盒定向攻击成功率从 9.24% 升至 12.48%，低温 Langevin 采样从 10.23% 升至 13.63%，高温采样从 12.63% 升至 18.12%。不过，扰动的均方根（RMS）也增大了。下一步要在相同扰动水平下比较，才能判断迁移优势还剩多少。",
+        "② 先攻击，再训练。与其让各个模型分别生成样本再混合，不如从它们共同定义的分布中采样，让训练覆盖多个模型共有的薄弱区域。相比只用确定性优化找到的样本，Langevin 采样带来的多样性能否帮助模型抵御训练时没见过的攻击？",
+        "低温采样在部分黑盒防御测试中表现较好，但扩大实验规模后，定向攻击下的优势未达到统计显著性，白盒防御也仍有不足。一个值得追问的问题是：能让攻击跨模型迁移的特征，和能让防御泛化的特征，究竟有多少重叠？"
+      ],
+      "paragraphsEn": [
+        "If the same examples fool several classifiers, are they also more valuable for training? I want to study this question in both directions.",
+        "① Train first, then attack. I would adversarially train several white-box classifiers separately, then use them together to define a distribution over adversarial examples. Moderate adversarial training (AT) might favor shared features, while stronger AT could reduce feature overlap with standard models. How does sampling temperature interact with AT strength?",
+        "In a preliminary MNIST experiment, switching from a standard ensemble to an adversarially trained one raised the targeted black-box attack success rate from 9.24% to 12.48% with deterministic optimization, from 10.23% to 13.63% with low-temperature Langevin sampling, and from 12.63% to 18.12% at high temperature. Root-mean-square perturbation also increased. How much of the transfer gain remains at matched perturbation levels?",
+        "② Attack first, then train. Instead of pooling examples generated separately by each classifier, I would sample from the distribution they define jointly to explore shared vulnerabilities. Could the diversity of Langevin samples help a model resist unseen attacks better than training on examples found by deterministic optimization alone?",
+        "Low-temperature sampling showed promise in some black-box defense tests, but its advantage against targeted attacks was not statistically significant in the larger experiment. White-box robustness also remained limited. How much overlap is there between the features that help attacks transfer and those that help defenses generalize?"
+      ]
     }
   ]
 }
